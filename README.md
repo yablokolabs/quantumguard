@@ -51,10 +51,8 @@ cargo build --release --locked
 To install the binary into your Cargo bin directory:
 
 ```bash
-cargo install qg-cli --locked
+cargo install --path crates/qg-cli --locked
 ```
-
-The same command works from the checkout as `cargo install --path crates/qg-cli --locked`.
 
 ### First scan
 

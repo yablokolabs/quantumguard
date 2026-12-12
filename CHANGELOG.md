@@ -17,6 +17,8 @@ All notable changes to QuantumGuard are documented here. The format follows Keep
 - Security regression tests for private-key handling, malformed certificates, HTML injection, symlink escapes, config precedence and secret redaction.
 - Labeled fixture corpus and measured accuracy test; release benchmark and threat-model documentation.
 - CI, dependency policy, Dockerfile, composite GitHub Action and release workflow scaffolding.
+- README architecture diagrams with editable HTML sources, plus SVG and PNG exports.
+- Crates.io package metadata and per-crate READMEs for the workspace.
 
 ### Known gaps
 
