@@ -16,16 +16,19 @@
 - [x] HTML report generated, opened in headless Chromium and captured locally; offline/no-CDN properties tested.
 - [x] Security regression tests for symlink refusal, malformed certificate handling, private-key non-reporting, HTML escaping, config validation and AI output validation.
 - [x] Dockerfile, composite GitHub Action, CI/security/release workflow scaffolding, issue templates and `deny.toml` added.
+- [x] Docker image builds and runs as non-root against the fixture corpus.
+- [x] `cargo install --path crates/qg-cli --locked` installs a working binary.
 - [x] README, architecture, ADRs, threat model, provider documentation, limitations, dependency review and draft notes added.
+- [x] GitHub Actions CI and Security workflows pass on Linux, macOS and Windows with Rust 1.88.0.
 
 ## Pending before publication
 
-- [ ] Create/verify the `yablokolabs/quantumguard` GitHub repository, visibility and ownership.
+- [x] Create the private `yablokolabs/quantumguard` GitHub repository; public visibility still requires an owner decision.
 - [ ] Verify repository, package, PyPI/crates.io/Homebrew/winget/container names and trademark status.
 - [ ] Run clean installation on Linux, macOS and Windows.
 - [ ] Build and test ARM64 Linux and macOS artifacts.
 - [ ] Execute live provider integration tests with owner-approved credentials for each claimed adapter. Do not claim live support until this passes.
-- [ ] Run `cargo-deny` and `cargo-audit` in CI and resolve advisories/warnings.
+- [x] Run `cargo-deny` and `cargo-audit` in CI and resolve advisories/warnings.
 - [ ] Independently review the threat model and security-sensitive parsers.
 - [ ] Verify HTML report in a non-Chromium browser and with hostile fixture strings.
 - [ ] Decide whether to publish container images and who may publish them.
