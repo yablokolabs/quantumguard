@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yablokolabs/quantumguard/schemas/advice.schema.json",
+  "title": "QuantumGuard AI advice",
+  "description": "Structured, advisory model output. It never replaces deterministic findings.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "generated_at",
+    "provider",
+    "model",
+    "target",
+    "policy_version",
+    "summary",
+    "recommendations",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "const": "quantumguard.advice/v1" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "provider": { "type": "string" },
+    "model": { "type": "string" },
+    "target": { "type": "string" },
+    "policy_version": { "type": "string" },
+    "summary": { "type": "string", "maxLength": 4000 },
+    "recommendations": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["finding_id", "recommendation", "rationale", "confidence"],
+        "properties": {
+          "finding_id": { "type": "string", "maxLength": 200 },
+          "recommendation": { "type": "string", "maxLength": 2000 },
+          "rationale": { "type": "string", "maxLength": 3000 },
+          "confidence": { "type": "string", "enum": ["low", "medium", "high"] }
+        }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string", "maxLength": 1000 } }
+  }
+}

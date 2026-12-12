@@ -1,0 +1,9 @@
+/target
+**/target
+.DS_Store
+*.swp
+.env
+.venv
+__pycache__/
+node_modules/
+/tmp

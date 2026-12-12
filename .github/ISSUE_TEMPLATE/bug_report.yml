@@ -1,0 +1,54 @@
+name: Bug report
+description: Report a reproducible defect in QuantumGuard
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include private keys, credentials or sensitive repository contents. For security vulnerabilities, use the private advisory process in SECURITY.md instead of opening an issue.
+  - type: input
+    id: version
+    attributes:
+      label: QuantumGuard version
+      description: Output of `quantumguard --version`
+      placeholder: quantumguard 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: Platform
+      description: OS, architecture and install method
+      placeholder: Linux x86-64, built from source
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: Include the command, expected behavior and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal reproduction
+      description: Inert fixture or repository layout. Never include secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Relevant output
+      description: Redacted stderr/stdout and scanner warnings.
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I have removed secrets, private keys and credentials from this report.
+          required: true
+        - label: This is not a security vulnerability report.
+          required: true

@@ -1,0 +1,2294 @@
+{
+  "schema_version": "quantumguard.scan/v1",
+  "tool": {
+    "name": "quantumguard",
+    "version": "0.1.0",
+    "policy_version": "2026.12.1"
+  },
+  "generated_at": "2026-12-12T20:27:49Z",
+  "target": "fixtures",
+  "findings": [
+    {
+      "id": "4a5e4ee23a31990a9ff0",
+      "rule_id": "certificates.signature_hash",
+      "rule_version": "1",
+      "scanner_id": "certificates",
+      "scanner_version": "0.1.0",
+      "asset_type": "certificate",
+      "path": "certificates/ec.crt",
+      "start_line": 1,
+      "end_line": 1,
+      "language": "certificate",
+      "algorithm": "SHA-256",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "x509",
+      "api": "X.509 signature digest",
+      "evidence": "certificate subject='CN=quantumguard-ec.example' signature=ecdsa-with-SHA256",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-256 remains suitable for many uses. Grover's algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: x509. API: X.509 signature digest. Digest used by certificate signature ecdsa-with-SHA256.",
+      "migration_candidates": [
+        "SHA-384",
+        "SHA-512"
+      ],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "97cc3a86e53a72bbb0e9",
+      "rule_id": "certificates.x509",
+      "rule_version": "1",
+      "scanner_id": "certificates",
+      "scanner_version": "0.1.0",
+      "asset_type": "certificate",
+      "path": "certificates/ec.crt",
+      "start_line": 1,
+      "end_line": 1,
+      "language": "certificate",
+      "algorithm": "ECDSA",
+      "algorithm_family": "ECC",
+      "purpose": "authentication",
+      "curve": "P-256",
+      "library": "x509",
+      "api": "X.509 certificate",
+      "evidence": "certificate subject='CN=quantumguard-ec.example' signature=ecdsa-with-SHA256",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "ECDSA signatures are broken by Shor's algorithm. Curve choice remains a separate classical-security consideration. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: X.509 certificate. X.509 certificate subject='CN=quantumguard-ec.example' issuer='CN=quantumguard-ec.example' signature=ecdsa-with-SHA256 public-key-oid=1.2.840.10045.2.1. Certificate signature digest: SHA-256.",
+      "migration_candidates": [
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "97ca4c507cc28d61b6e3",
+      "rule_id": "certificates.x509",
+      "rule_version": "1",
+      "scanner_id": "certificates",
+      "scanner_version": "0.1.0",
+      "asset_type": "certificate",
+      "path": "certificates/ed25519.crt",
+      "start_line": 1,
+      "end_line": 1,
+      "language": "certificate",
+      "algorithm": "Ed25519",
+      "algorithm_family": "ECC",
+      "purpose": "authentication",
+      "library": "x509",
+      "api": "X.509 certificate",
+      "evidence": "certificate subject='CN=quantumguard-ed25519.example' signature=Ed25519",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "Ed25519 signatures are broken by Shor's algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: X.509 certificate. X.509 certificate subject='CN=quantumguard-ed25519.example' issuer='CN=quantumguard-ed25519.example' signature=Ed25519 public-key-oid=1.3.101.112.",
+      "migration_candidates": [
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 204",
+        "NIST FIPS 205"
+      ]
+    },
+    {
+      "id": "4188ff9b6a015ada5bf8",
+      "rule_id": "certificates.signature_hash",
+      "rule_version": "1",
+      "scanner_id": "certificates",
+      "scanner_version": "0.1.0",
+      "asset_type": "certificate",
+      "path": "certificates/rsa.crt",
+      "start_line": 1,
+      "end_line": 1,
+      "language": "certificate",
+      "algorithm": "SHA-256",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "x509",
+      "api": "X.509 signature digest",
+      "evidence": "certificate subject='CN=quantumguard-rsa.example' signature=sha256WithRSAEncryption",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-256 remains suitable for many uses. Grover's algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: x509. API: X.509 signature digest. Digest used by certificate signature sha256WithRSAEncryption.",
+      "migration_candidates": [
+        "SHA-384",
+        "SHA-512"
+      ],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "e6d85d5e2101b7fdbb04",
+      "rule_id": "certificates.x509",
+      "rule_version": "1",
+      "scanner_id": "certificates",
+      "scanner_version": "0.1.0",
+      "asset_type": "certificate",
+      "path": "certificates/rsa.crt",
+      "start_line": 1,
+      "end_line": 1,
+      "language": "certificate",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "authentication",
+      "key_size": 2048,
+      "library": "x509",
+      "api": "X.509 certificate",
+      "evidence": "certificate subject='CN=quantumguard-rsa.example' signature=sha256WithRSAEncryption",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: X.509 certificate. X.509 certificate subject='CN=quantumguard-rsa.example' issuer='CN=quantumguard-rsa.example' signature=sha256WithRSAEncryption public-key-oid=1.2.840.113549.1.1.1. Certificate signature digest: SHA-256.",
+      "migration_candidates": [
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "223f35b6d85686ab6c58",
+      "rule_id": "certificates.ssh_public_key",
+      "rule_version": "1",
+      "scanner_id": "certificates",
+      "scanner_version": "0.1.0",
+      "asset_type": "public-key",
+      "path": "certificates/ssh_ed25519.pub",
+      "start_line": 1,
+      "end_line": 1,
+      "language": "certificate",
+      "algorithm": "Ed25519",
+      "algorithm_family": "ECC",
+      "purpose": "authentication",
+      "library": "x509",
+      "api": "SSH public key",
+      "evidence": "SSH public key type=ssh-ed25519",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "Ed25519 signatures are broken by Shor's algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: SSH public key.",
+      "migration_candidates": [
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 204",
+        "NIST FIPS 205"
+      ]
+    },
+    {
+      "id": "7064c16ddf8758967587",
+      "rule_id": "config.tls.version",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/nginx.conf",
+      "start_line": 3,
+      "end_line": 3,
+      "language": "configuration",
+      "algorithm": "TLS 1.2",
+      "algorithm_family": "Protocol",
+      "purpose": "encryption",
+      "library": "nginx",
+      "api": "TLS protocol version: ssl_protocols",
+      "evidence": "ssl_protocols TLSv1.2 TLSv1.3;",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-ciphers",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "TLS 1.2 can be configured securely, but it still relies on quantum-vulnerable key exchange and authentication unless a hybrid or post-quantum scheme is negotiated. Library: nginx. API: TLS protocol version: ssl_protocols. TLS protocol-version directive.",
+      "migration_candidates": [
+        "TLS 1.3 with a post-quantum or hybrid key-exchange group"
+      ],
+      "standards": [
+        "RFC 5246"
+      ]
+    },
+    {
+      "id": "c2245021926f5a628f3d",
+      "rule_id": "config.tls.version",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/nginx.conf",
+      "start_line": 3,
+      "end_line": 3,
+      "language": "configuration",
+      "algorithm": "TLS 1.3",
+      "algorithm_family": "Protocol",
+      "purpose": "encryption",
+      "library": "nginx",
+      "api": "TLS protocol version: ssl_protocols",
+      "evidence": "ssl_protocols TLSv1.2 TLSv1.3;",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-ciphers",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "TLS 1.3 is the preferred TLS version but its default key exchange and authentication remain quantum-vulnerable. The negotiated group and certificate algorithm determine post-quantum readiness. Library: nginx. API: TLS protocol version: ssl_protocols. TLS protocol-version directive.",
+      "migration_candidates": [
+        "Enable a hybrid or post-quantum key-exchange group"
+      ],
+      "standards": [
+        "RFC 8446"
+      ]
+    },
+    {
+      "id": "0130e9eee6b6c920cff5",
+      "rule_id": "config.tls.cipher",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/nginx.conf",
+      "start_line": 4,
+      "end_line": 4,
+      "language": "configuration",
+      "algorithm": "AES",
+      "algorithm_family": "Symmetric",
+      "purpose": "encryption",
+      "key_size": 256,
+      "library": "nginx",
+      "api": "TLS cipher suite: ssl_ciphers",
+      "evidence": "ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256;",
+      "confidence": "high",
+      "classical_assessment": "AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "AES is not broken by Shor's algorithm. Grover's algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.",
+      "migration_candidates": [],
+      "standards": [
+        "NIST FIPS 197"
+      ]
+    },
+    {
+      "id": "3bf4905cbb61a97b496a",
+      "rule_id": "config.tls.cipher",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/nginx.conf",
+      "start_line": 4,
+      "end_line": 4,
+      "language": "configuration",
+      "algorithm": "ECDH",
+      "algorithm_family": "ECC",
+      "purpose": "key-agreement",
+      "library": "nginx",
+      "api": "TLS cipher suite: ssl_ciphers",
+      "evidence": "ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256;",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "ECDH key agreement is broken by Shor's algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "X25519MLKEM768"
+      ],
+      "standards": [
+        "NIST FIPS 203"
+      ]
+    },
+    {
+      "id": "40435a18b607e7f60ba8",
+      "rule_id": "config.tls.cipher",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/nginx.conf",
+      "start_line": 4,
+      "end_line": 4,
+      "language": "configuration",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "authentication",
+      "library": "nginx",
+      "api": "TLS cipher suite: ssl_ciphers",
+      "evidence": "ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256;",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.",
+      "migration_candidates": [
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "7fd9ff7f3aa6bafabd10",
+      "rule_id": "config.tls.cipher",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/nginx.conf",
+      "start_line": 4,
+      "end_line": 4,
+      "language": "configuration",
+      "algorithm": "SHA-256",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "nginx",
+      "api": "TLS cipher suite: ssl_ciphers",
+      "evidence": "ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256;",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-256 remains suitable for many uses. Grover's algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.",
+      "migration_candidates": [
+        "SHA-384",
+        "SHA-512"
+      ],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "eecb5cf354f8d68ab931",
+      "rule_id": "config.tls.cipher",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/nginx.conf",
+      "start_line": 4,
+      "end_line": 4,
+      "language": "configuration",
+      "algorithm": "SHA-384",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "nginx",
+      "api": "TLS cipher suite: ssl_ciphers",
+      "evidence": "ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256;",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-384 provides a larger quantum security margin than SHA-256 and is generally suitable where its output size is acceptable. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.",
+      "migration_candidates": [],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "8cd6dd57c2c4642b51f0",
+      "rule_id": "config.ssh.kex",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/sshd_config",
+      "start_line": 1,
+      "end_line": 1,
+      "language": "configuration",
+      "algorithm": "ECDH",
+      "algorithm_family": "ECC",
+      "purpose": "key-agreement",
+      "curve": "P-256",
+      "library": "openssh",
+      "api": "SSH KexAlgorithms: KexAlgorithms",
+      "evidence": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "ECDH key agreement is broken by Shor's algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH KexAlgorithms: KexAlgorithms. SSH key-exchange directive.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "X25519MLKEM768"
+      ],
+      "standards": [
+        "NIST FIPS 203"
+      ]
+    },
+    {
+      "id": "4fcb64926fafbadc66a2",
+      "rule_id": "config.ssh.kex",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/sshd_config",
+      "start_line": 1,
+      "end_line": 1,
+      "language": "configuration",
+      "algorithm": "SHA-256",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "openssh",
+      "api": "SSH KexAlgorithms: KexAlgorithms",
+      "evidence": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-256 remains suitable for many uses. Grover's algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: openssh. API: SSH KexAlgorithms: KexAlgorithms. SSH key-exchange directive.",
+      "migration_candidates": [
+        "SHA-384",
+        "SHA-512"
+      ],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "d74b23dc242f3a73b04c",
+      "rule_id": "config.ssh.kex",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/sshd_config",
+      "start_line": 1,
+      "end_line": 1,
+      "language": "configuration",
+      "algorithm": "X25519",
+      "algorithm_family": "ECC",
+      "purpose": "key-agreement",
+      "library": "openssh",
+      "api": "SSH KexAlgorithms: KexAlgorithms",
+      "evidence": "KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "X25519 key agreement is broken by Shor's algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH KexAlgorithms: KexAlgorithms. SSH key-exchange directive.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "X25519MLKEM768"
+      ],
+      "standards": [
+        "NIST FIPS 203"
+      ]
+    },
+    {
+      "id": "66827301da343f8901e4",
+      "rule_id": "config.ssh.host_key",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/sshd_config",
+      "start_line": 2,
+      "end_line": 2,
+      "language": "configuration",
+      "algorithm": "Ed25519",
+      "algorithm_family": "ECC",
+      "purpose": "signing",
+      "library": "openssh",
+      "api": "SSH HostKeyAlgorithms: HostKeyAlgorithms",
+      "evidence": "HostKeyAlgorithms ssh-ed25519,rsa-sha2-512",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "Ed25519 signatures are broken by Shor's algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH HostKeyAlgorithms: HostKeyAlgorithms. SSH host-key algorithm directive.",
+      "migration_candidates": [
+        "ML-DSA-65",
+        "SLH-DSA-SHA2-128s"
+      ],
+      "standards": [
+        "NIST FIPS 204",
+        "NIST FIPS 205"
+      ]
+    },
+    {
+      "id": "47f7d73e3cfa33576153",
+      "rule_id": "config.ssh.host_key",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/sshd_config",
+      "start_line": 2,
+      "end_line": 2,
+      "language": "configuration",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "signing",
+      "library": "openssh",
+      "api": "SSH HostKeyAlgorithms: HostKeyAlgorithms",
+      "evidence": "HostKeyAlgorithms ssh-ed25519,rsa-sha2-512",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH HostKeyAlgorithms: HostKeyAlgorithms. SSH host-key algorithm directive.",
+      "migration_candidates": [
+        "ML-DSA-65",
+        "SLH-DSA-SHA2-128s"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "e7c4c994add831cb06dc",
+      "rule_id": "config.ssh.cipher",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/sshd_config",
+      "start_line": 3,
+      "end_line": 3,
+      "language": "configuration",
+      "algorithm": "AES",
+      "algorithm_family": "Symmetric",
+      "purpose": "encryption",
+      "key_size": 256,
+      "library": "openssh",
+      "api": "SSH Ciphers: Ciphers",
+      "evidence": "Ciphers aes256-gcm@openssh.com",
+      "confidence": "high",
+      "classical_assessment": "AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "AES is not broken by Shor's algorithm. Grover's algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: openssh. API: SSH Ciphers: Ciphers. SSH symmetric cipher directive.",
+      "migration_candidates": [],
+      "standards": [
+        "NIST FIPS 197"
+      ]
+    },
+    {
+      "id": "ec34c4c4d7028687adca",
+      "rule_id": "config.ssh.mac",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/sshd_config",
+      "start_line": 4,
+      "end_line": 4,
+      "language": "configuration",
+      "algorithm": "HMAC",
+      "algorithm_family": "MAC",
+      "purpose": "mac",
+      "library": "openssh",
+      "api": "SSH MACs: MACs",
+      "evidence": "MACs hmac-sha2-256",
+      "confidence": "high",
+      "classical_assessment": "depends-on-underlying-hash",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "HMAC security depends on its underlying hash and key length. It is not directly broken by Shor's algorithm; classify it with the hash that it uses. Library: openssh. API: SSH MACs: MACs. SSH message-authentication directive.",
+      "migration_candidates": [
+        "HMAC-SHA-256",
+        "HMAC-SHA-384"
+      ],
+      "standards": []
+    },
+    {
+      "id": "55b93026baeab3029f65",
+      "rule_id": "config.tls.version",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/tls.yaml",
+      "start_line": 2,
+      "end_line": 2,
+      "language": "configuration",
+      "algorithm": "TLS 1.3",
+      "algorithm_family": "Protocol",
+      "purpose": "encryption",
+      "library": "configuration",
+      "api": "TLS protocol version: min_version",
+      "evidence": "min_version: \"1.3\"",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-ciphers",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "TLS 1.3 is the preferred TLS version but its default key exchange and authentication remain quantum-vulnerable. The negotiated group and certificate algorithm determine post-quantum readiness. Library: configuration. API: TLS protocol version: min_version. TLS protocol-version directive.",
+      "migration_candidates": [
+        "Enable a hybrid or post-quantum key-exchange group"
+      ],
+      "standards": [
+        "RFC 8446"
+      ]
+    },
+    {
+      "id": "96d4c68d774ffd3b2304",
+      "rule_id": "config.tls.cipher",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/tls.yaml",
+      "start_line": 4,
+      "end_line": 4,
+      "language": "configuration",
+      "algorithm": "AES",
+      "algorithm_family": "Symmetric",
+      "purpose": "encryption",
+      "key_size": 256,
+      "library": "configuration",
+      "api": "TLS cipher suite: cipher_suites",
+      "evidence": "- TLS_AES_256_GCM_SHA384",
+      "confidence": "high",
+      "classical_assessment": "AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "AES is not broken by Shor's algorithm. Grover's algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: configuration. API: TLS cipher suite: cipher_suites. TLS cipher-suite directive.",
+      "migration_candidates": [],
+      "standards": [
+        "NIST FIPS 197"
+      ]
+    },
+    {
+      "id": "58de866be812928aaadd",
+      "rule_id": "config.tls.cipher",
+      "rule_version": "1",
+      "scanner_id": "configurations",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "configs/tls.yaml",
+      "start_line": 4,
+      "end_line": 4,
+      "language": "configuration",
+      "algorithm": "SHA-384",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "configuration",
+      "api": "TLS cipher suite: cipher_suites",
+      "evidence": "- TLS_AES_256_GCM_SHA384",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-384 provides a larger quantum security margin than SHA-256 and is generally suitable where its output size is acceptable. Library: configuration. API: TLS cipher suite: cipher_suites. TLS cipher-suite directive.",
+      "migration_candidates": [],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "20e96360fe45521b1f41",
+      "rule_id": "dependencies.rust",
+      "rule_version": "1",
+      "scanner_id": "dependencies",
+      "scanner_version": "0.1.0",
+      "asset_type": "dependency",
+      "path": "dependencies/Cargo.toml",
+      "start_line": 7,
+      "end_line": 7,
+      "language": "dependency",
+      "algorithm": "rustls",
+      "algorithm_family": "Cryptographic library",
+      "purpose": "unknown",
+      "library": "rustls",
+      "evidence": "rustls = \"0.23\"",
+      "confidence": "low",
+      "classical_assessment": "unknown: dependency presence does not prove that a specific algorithm is used",
+      "quantum_assessment": "unknown",
+      "migration_priority": "low",
+      "explanation": "Cryptographic library 'rustls' is declared in cargo.toml; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.",
+      "migration_candidates": [],
+      "standards": []
+    },
+    {
+      "id": "34191c0a563a199d6da4",
+      "rule_id": "dependencies.go",
+      "rule_version": "1",
+      "scanner_id": "dependencies",
+      "scanner_version": "0.1.0",
+      "asset_type": "dependency",
+      "path": "dependencies/go.mod",
+      "start_line": 5,
+      "end_line": 5,
+      "language": "dependency",
+      "algorithm": "golang.org/x/crypto",
+      "algorithm_family": "Cryptographic library",
+      "purpose": "unknown",
+      "library": "golang.org/x/crypto",
+      "evidence": "require golang.org/x/crypto v0.20.0",
+      "confidence": "low",
+      "classical_assessment": "unknown: dependency presence does not prove that a specific algorithm is used",
+      "quantum_assessment": "unknown",
+      "migration_priority": "low",
+      "explanation": "Cryptographic library 'golang.org/x/crypto' is declared in go.mod; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.",
+      "migration_candidates": [],
+      "standards": []
+    },
+    {
+      "id": "b1c0b01c4849fc66f4ed",
+      "rule_id": "dependencies.npm",
+      "rule_version": "1",
+      "scanner_id": "dependencies",
+      "scanner_version": "0.1.0",
+      "asset_type": "dependency",
+      "path": "dependencies/package.json",
+      "start_line": 5,
+      "end_line": 5,
+      "language": "dependency",
+      "algorithm": "node-forge",
+      "algorithm_family": "Cryptographic library",
+      "purpose": "unknown",
+      "library": "node-forge",
+      "evidence": "\"node-forge\": \"^1.3.1\",",
+      "confidence": "low",
+      "classical_assessment": "unknown: dependency presence does not prove that a specific algorithm is used",
+      "quantum_assessment": "unknown",
+      "migration_priority": "low",
+      "explanation": "Cryptographic library 'node-forge' is declared in package.json; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.",
+      "migration_candidates": [],
+      "standards": []
+    },
+    {
+      "id": "f32fe0d339261a1bc1dc",
+      "rule_id": "dependencies.npm",
+      "rule_version": "1",
+      "scanner_id": "dependencies",
+      "scanner_version": "0.1.0",
+      "asset_type": "dependency",
+      "path": "dependencies/package.json",
+      "start_line": 9,
+      "end_line": 9,
+      "language": "dependency",
+      "algorithm": "jsonwebtoken",
+      "algorithm_family": "Cryptographic library",
+      "purpose": "unknown",
+      "library": "jsonwebtoken",
+      "evidence": "\"jsonwebtoken\": \"^9.0.2\"",
+      "confidence": "low",
+      "classical_assessment": "unknown: dependency presence does not prove that a specific algorithm is used",
+      "quantum_assessment": "unknown",
+      "migration_priority": "low",
+      "explanation": "Cryptographic library 'jsonwebtoken' is declared in package.json; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.",
+      "migration_candidates": [],
+      "standards": []
+    },
+    {
+      "id": "3a9b425482ca03d24a8b",
+      "rule_id": "dependencies.python",
+      "rule_version": "1",
+      "scanner_id": "dependencies",
+      "scanner_version": "0.1.0",
+      "asset_type": "dependency",
+      "path": "dependencies/requirements.txt",
+      "start_line": 1,
+      "end_line": 1,
+      "language": "dependency",
+      "algorithm": "cryptography",
+      "algorithm_family": "Cryptographic library",
+      "purpose": "unknown",
+      "library": "cryptography",
+      "evidence": "cryptography==42.0",
+      "confidence": "low",
+      "classical_assessment": "unknown: dependency presence does not prove that a specific algorithm is used",
+      "quantum_assessment": "unknown",
+      "migration_priority": "low",
+      "explanation": "Cryptographic library 'cryptography' is declared in requirements.txt; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.",
+      "migration_candidates": [],
+      "standards": []
+    },
+    {
+      "id": "203e7fa2a70c3a0c9516",
+      "rule_id": "dependencies.python",
+      "rule_version": "1",
+      "scanner_id": "dependencies",
+      "scanner_version": "0.1.0",
+      "asset_type": "dependency",
+      "path": "dependencies/requirements.txt",
+      "start_line": 2,
+      "end_line": 2,
+      "language": "dependency",
+      "algorithm": "pyjwt",
+      "algorithm_family": "Cryptographic library",
+      "purpose": "unknown",
+      "library": "pyjwt",
+      "evidence": "pyjwt>=2.8",
+      "confidence": "low",
+      "classical_assessment": "unknown: dependency presence does not prove that a specific algorithm is used",
+      "quantum_assessment": "unknown",
+      "migration_priority": "low",
+      "explanation": "Cryptographic library 'pyjwt' is declared in requirements.txt; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.",
+      "migration_candidates": [],
+      "standards": []
+    },
+    {
+      "id": "0547840913047474b3f9",
+      "rule_id": "go.rsa",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "go/main.go",
+      "start_line": 17,
+      "end_line": 17,
+      "language": "go",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "key-generation",
+      "key_size": 2048,
+      "library": "crypto/rsa",
+      "api": "rsa.GenerateKey",
+      "evidence": "rsa.GenerateKey(nil, 2048)",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto/rsa. API: rsa.GenerateKey.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "20c53ae89c976227f91f",
+      "rule_id": "go.ecdsa",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "go/main.go",
+      "start_line": 18,
+      "end_line": 18,
+      "language": "go",
+      "algorithm": "ECDSA",
+      "algorithm_family": "ECC",
+      "purpose": "key-generation",
+      "curve": "P-256",
+      "library": "crypto/ecdsa",
+      "api": "ecdsa.GenerateKey",
+      "evidence": "ecdsa.GenerateKey(elliptic.P256(), nil)",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "ECDSA signatures are broken by Shor's algorithm. Curve choice remains a separate classical-security consideration. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto/ecdsa. API: ecdsa.GenerateKey.",
+      "migration_candidates": [
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "5fe4949a9203bd81cfa4",
+      "rule_id": "go.ed25519",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "go/main.go",
+      "start_line": 19,
+      "end_line": 19,
+      "language": "go",
+      "algorithm": "Ed25519",
+      "algorithm_family": "ECC",
+      "purpose": "key-generation",
+      "library": "crypto/ed25519",
+      "api": "ed25519.GenerateKey",
+      "evidence": "ed25519.GenerateKey(nil)",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "Ed25519 signatures are broken by Shor's algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto/ed25519. API: ed25519.GenerateKey.",
+      "migration_candidates": [
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 204",
+        "NIST FIPS 205"
+      ]
+    },
+    {
+      "id": "753c4cd8c4d4c6363b8a",
+      "rule_id": "go.ecdh",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "go/main.go",
+      "start_line": 20,
+      "end_line": 20,
+      "language": "go",
+      "algorithm": "X25519",
+      "algorithm_family": "ECC",
+      "purpose": "key-agreement",
+      "curve": "X25519",
+      "library": "crypto/ecdh",
+      "api": "ecdh.X25519",
+      "evidence": "ecdh.X25519()",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "X25519 key agreement is broken by Shor's algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto/ecdh. API: ecdh.X25519.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "X25519MLKEM768"
+      ],
+      "standards": [
+        "NIST FIPS 203"
+      ]
+    },
+    {
+      "id": "3e7d6da14f3a7747d9e3",
+      "rule_id": "go.curve25519",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "go/main.go",
+      "start_line": 21,
+      "end_line": 21,
+      "language": "go",
+      "algorithm": "X25519",
+      "algorithm_family": "ECC",
+      "purpose": "key-agreement",
+      "library": "golang.org/x/crypto/curve25519",
+      "api": "curve25519.X25519",
+      "evidence": "curve25519.X25519(nil, nil)",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "X25519 key agreement is broken by Shor's algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: golang.org/x/crypto/curve25519. API: curve25519.X25519.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "X25519MLKEM768"
+      ],
+      "standards": [
+        "NIST FIPS 203"
+      ]
+    },
+    {
+      "id": "d09825afca755aedb106",
+      "rule_id": "go.aes",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "go/main.go",
+      "start_line": 22,
+      "end_line": 22,
+      "language": "go",
+      "algorithm": "AES",
+      "algorithm_family": "Symmetric",
+      "purpose": "encryption",
+      "library": "crypto/aes",
+      "api": "aes.NewCipher",
+      "evidence": "aes.NewCipher(nil)",
+      "confidence": "high",
+      "classical_assessment": "AES key length was not statically resolved; review the actual key length and data lifetime.",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "AES is not broken by Shor's algorithm. Grover's algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: crypto/aes. API: aes.NewCipher.",
+      "migration_candidates": [],
+      "standards": [
+        "NIST FIPS 197"
+      ]
+    },
+    {
+      "id": "acdfe510b7de9c4758cf",
+      "rule_id": "go.sha256",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "go/main.go",
+      "start_line": 23,
+      "end_line": 23,
+      "language": "go",
+      "algorithm": "SHA-256",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "crypto/sha256",
+      "api": "sha256.New",
+      "evidence": "sha256.New()",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-256 remains suitable for many uses. Grover's algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: crypto/sha256. API: sha256.New.",
+      "migration_candidates": [
+        "SHA-384",
+        "SHA-512"
+      ],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "d0e940ec73e9459c1dc2",
+      "rule_id": "go.tls.version",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "go/main.go",
+      "start_line": 25,
+      "end_line": 25,
+      "language": "go",
+      "algorithm": "TLS 1.2",
+      "algorithm_family": "Protocol",
+      "purpose": "encryption",
+      "library": "crypto/tls",
+      "api": "VersionTLS12",
+      "evidence": "MinVersion: tls.VersionTLS12,",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-ciphers",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "TLS 1.2 can be configured securely, but it still relies on quantum-vulnerable key exchange and authentication unless a hybrid or post-quantum scheme is negotiated. Library: crypto/tls. API: VersionTLS12.",
+      "migration_candidates": [
+        "TLS 1.3 with a post-quantum or hybrid key-exchange group"
+      ],
+      "standards": [
+        "RFC 5246"
+      ]
+    },
+    {
+      "id": "acebb33425c82f611aae",
+      "rule_id": "go.tls.cipher",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "go/main.go",
+      "start_line": 26,
+      "end_line": 26,
+      "language": "go",
+      "algorithm": "AES",
+      "algorithm_family": "Symmetric",
+      "purpose": "encryption",
+      "key_size": 256,
+      "library": "crypto/tls",
+      "api": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+      "evidence": "CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384},",
+      "confidence": "high",
+      "classical_assessment": "AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "AES is not broken by Shor's algorithm. Grover's algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: crypto/tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.",
+      "migration_candidates": [],
+      "standards": [
+        "NIST FIPS 197"
+      ]
+    },
+    {
+      "id": "a8eec2004a294401bd0b",
+      "rule_id": "go.tls.cipher",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "go/main.go",
+      "start_line": 26,
+      "end_line": 26,
+      "language": "go",
+      "algorithm": "ECDH",
+      "algorithm_family": "ECC",
+      "purpose": "key-agreement",
+      "library": "crypto/tls",
+      "api": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+      "evidence": "CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384},",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "ECDH key agreement is broken by Shor's algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto/tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "X25519MLKEM768"
+      ],
+      "standards": [
+        "NIST FIPS 203"
+      ]
+    },
+    {
+      "id": "a49b0d634df29f97a20d",
+      "rule_id": "go.tls.cipher",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "go/main.go",
+      "start_line": 26,
+      "end_line": 26,
+      "language": "go",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "authentication",
+      "library": "crypto/tls",
+      "api": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+      "evidence": "CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384},",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto/tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.",
+      "migration_candidates": [
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "f5d2a26252af0eb9358d",
+      "rule_id": "go.tls.cipher",
+      "rule_version": "1",
+      "scanner_id": "go",
+      "scanner_version": "0.1.0",
+      "asset_type": "configuration",
+      "path": "go/main.go",
+      "start_line": 26,
+      "end_line": 26,
+      "language": "go",
+      "algorithm": "SHA-384",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "crypto/tls",
+      "api": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+      "evidence": "CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384},",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-384 provides a larger quantum security margin than SHA-256 and is generally suitable where its output size is acceptable. Library: crypto/tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.",
+      "migration_candidates": [],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "44e589ebd8d1e1ca4a5e",
+      "rule_id": "javascript.crypto.sign",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "javascript/app.js",
+      "start_line": 6,
+      "end_line": 6,
+      "language": "javascript",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "signing",
+      "library": "node:crypto",
+      "api": "crypto.createSign",
+      "evidence": "crypto.createSign('RSA-SHA256');",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.createSign.",
+      "migration_candidates": [
+        "ML-DSA-65",
+        "SLH-DSA-SHA2-128s"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "82493bdbd56e27a18e75",
+      "rule_id": "javascript.crypto.generate_key",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "javascript/app.js",
+      "start_line": 7,
+      "end_line": 7,
+      "language": "javascript",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "key-generation",
+      "key_size": 2048,
+      "library": "node:crypto",
+      "api": "crypto.generateKeyPairSync",
+      "evidence": "crypto.generateKeyPairSync('rsa', { modulusLength: 2048 });",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.generateKeyPairSync.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "480dd81aec2a56d47554",
+      "rule_id": "javascript.crypto.cipher",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "javascript/app.js",
+      "start_line": 8,
+      "end_line": 8,
+      "language": "javascript",
+      "algorithm": "AES",
+      "algorithm_family": "Symmetric",
+      "purpose": "encryption",
+      "key_size": 256,
+      "library": "node:crypto",
+      "api": "crypto.createCipheriv",
+      "evidence": "crypto.createCipheriv('aes-256-gcm', key, iv);",
+      "confidence": "high",
+      "classical_assessment": "AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "AES is not broken by Shor's algorithm. Grover's algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: node:crypto. API: crypto.createCipheriv.",
+      "migration_candidates": [],
+      "standards": [
+        "NIST FIPS 197"
+      ]
+    },
+    {
+      "id": "8ce783cbfbcb6b60cd77",
+      "rule_id": "javascript.crypto.create_hash",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "javascript/app.js",
+      "start_line": 9,
+      "end_line": 9,
+      "language": "javascript",
+      "algorithm": "SHA-256",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "node:crypto",
+      "api": "crypto.createHash",
+      "evidence": "crypto.createHash('sha256');",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-256 remains suitable for many uses. Grover's algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: node:crypto. API: crypto.createHash.",
+      "migration_candidates": [
+        "SHA-384",
+        "SHA-512"
+      ],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "ac151227d00cabd9948a",
+      "rule_id": "javascript.crypto.ecdh",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "javascript/app.js",
+      "start_line": 10,
+      "end_line": 10,
+      "language": "javascript",
+      "algorithm": "ECDH",
+      "algorithm_family": "ECC",
+      "purpose": "key-agreement",
+      "curve": "P-256",
+      "library": "node:crypto",
+      "api": "crypto.createECDH",
+      "evidence": "crypto.createECDH('prime256v1');",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "ECDH key agreement is broken by Shor's algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.createECDH.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "X25519MLKEM768"
+      ],
+      "standards": [
+        "NIST FIPS 203"
+      ]
+    },
+    {
+      "id": "f5a5cc7497324bfdbb55",
+      "rule_id": "javascript.webcrypto",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "javascript/app.js",
+      "start_line": 11,
+      "end_line": 11,
+      "language": "javascript",
+      "algorithm": "ECDSA",
+      "algorithm_family": "ECC",
+      "purpose": "signing",
+      "curve": "P-256",
+      "library": "node:crypto",
+      "api": "crypto.subtle.generateKey",
+      "evidence": "crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign']);",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "ECDSA signatures are broken by Shor's algorithm. Curve choice remains a separate classical-security consideration. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.subtle.generateKey. Web Crypto operation: generatekey.",
+      "migration_candidates": [
+        "ML-DSA-65",
+        "SLH-DSA-SHA2-128s"
+      ],
+      "standards": [
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "3de56eb8dbee970000c3",
+      "rule_id": "javascript.node_forge.rsa",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "javascript/app.js",
+      "start_line": 12,
+      "end_line": 12,
+      "language": "javascript",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "key-generation",
+      "key_size": 2048,
+      "library": "node-forge",
+      "api": "forge.pki.rsa.generateKeyPair",
+      "evidence": "forge.pki.rsa.generateKeyPair({ bits: 2048 });",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node-forge. API: forge.pki.rsa.generateKeyPair.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "a228500616184a993332",
+      "rule_id": "javascript.tweetnacl",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "javascript/app.js",
+      "start_line": 13,
+      "end_line": 13,
+      "language": "javascript",
+      "algorithm": "Ed25519",
+      "algorithm_family": "ECC",
+      "purpose": "signing",
+      "library": "tweetnacl",
+      "api": "nacl.sign.keyPair",
+      "evidence": "nacl.sign.keyPair();",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "Ed25519 signatures are broken by Shor's algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: tweetnacl. API: nacl.sign.keyPair.",
+      "migration_candidates": [
+        "ML-DSA-65",
+        "SLH-DSA-SHA2-128s"
+      ],
+      "standards": [
+        "NIST FIPS 204",
+        "NIST FIPS 205"
+      ]
+    },
+    {
+      "id": "2121b89d0740e0245947",
+      "rule_id": "javascript.noble",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "javascript/app.js",
+      "start_line": 14,
+      "end_line": 14,
+      "language": "javascript",
+      "algorithm": "SHA-256",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "@noble",
+      "api": "sha256",
+      "evidence": "const digest = sha256(new Uint8Array());",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-256 remains suitable for many uses. Grover's algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: @noble. API: sha256.",
+      "migration_candidates": [
+        "SHA-384",
+        "SHA-512"
+      ],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "2bf88bee32430b6bf28d",
+      "rule_id": "python.rsa.keygen",
+      "rule_version": "1",
+      "scanner_id": "python",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "python/app.py",
+      "start_line": 8,
+      "end_line": 8,
+      "language": "python",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "key-generation",
+      "key_size": 2048,
+      "library": "cryptography",
+      "api": "rsa.generate_private_key",
+      "evidence": "rsa_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: rsa.generate_private_key.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "f52dbd41b12267012517",
+      "rule_id": "python.ec.keygen",
+      "rule_version": "1",
+      "scanner_id": "python",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "python/app.py",
+      "start_line": 9,
+      "end_line": 9,
+      "language": "python",
+      "algorithm": "EC",
+      "algorithm_family": "ECC",
+      "purpose": "key-generation",
+      "curve": "P-256",
+      "library": "cryptography",
+      "api": "ec.generate_private_key",
+      "evidence": "ec_key = ec.generate_private_key(ec.SECP256R1())",
+      "confidence": "high",
+      "classical_assessment": "depends-on-curve",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "Elliptic-curve keys are broken by Shor's algorithm. The repository does not determine whether these keys are used for signatures or key agreement. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: ec.generate_private_key. EC key generation does not determine whether the key is used for signatures or key agreement; the purpose is unresolved.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "681099d9d2b962426da1",
+      "rule_id": "python.x25519",
+      "rule_version": "1",
+      "scanner_id": "python",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "python/app.py",
+      "start_line": 10,
+      "end_line": 10,
+      "language": "python",
+      "algorithm": "X25519",
+      "algorithm_family": "ECC",
+      "purpose": "key-agreement",
+      "library": "cryptography",
+      "api": "x25519.X25519PrivateKey.generate",
+      "evidence": "x_key = x25519.X25519PrivateKey.generate()",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "X25519 key agreement is broken by Shor's algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: x25519.X25519PrivateKey.generate.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "X25519MLKEM768"
+      ],
+      "standards": [
+        "NIST FIPS 203"
+      ]
+    },
+    {
+      "id": "480846c1e78e8e6a237c",
+      "rule_id": "python.ed25519",
+      "rule_version": "1",
+      "scanner_id": "python",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "python/app.py",
+      "start_line": 11,
+      "end_line": 11,
+      "language": "python",
+      "algorithm": "Ed25519",
+      "algorithm_family": "ECC",
+      "purpose": "signing",
+      "library": "cryptography",
+      "api": "ed25519.Ed25519PrivateKey.generate",
+      "evidence": "ed_key = ed25519.Ed25519PrivateKey.generate()",
+      "confidence": "high",
+      "classical_assessment": "secure-with-approved-curves",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "Ed25519 signatures are broken by Shor's algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: ed25519.Ed25519PrivateKey.generate.",
+      "migration_candidates": [
+        "ML-DSA-65",
+        "SLH-DSA-SHA2-128s"
+      ],
+      "standards": [
+        "NIST FIPS 204",
+        "NIST FIPS 205"
+      ]
+    },
+    {
+      "id": "44fa892aa53cece99eec",
+      "rule_id": "python.aes",
+      "rule_version": "1",
+      "scanner_id": "python",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "python/app.py",
+      "start_line": 12,
+      "end_line": 12,
+      "language": "python",
+      "algorithm": "AES",
+      "algorithm_family": "Symmetric",
+      "purpose": "encryption",
+      "library": "cryptography",
+      "api": "AESGCM",
+      "evidence": "cipher = AESGCM(key)",
+      "confidence": "high",
+      "classical_assessment": "AES key length was not statically resolved; review the actual key length and data lifetime.",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "AES is not broken by Shor's algorithm. Grover's algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: cryptography. API: AESGCM.",
+      "migration_candidates": [],
+      "standards": [
+        "NIST FIPS 197"
+      ]
+    },
+    {
+      "id": "246ae867ccfdef097a04",
+      "rule_id": "python.hash",
+      "rule_version": "1",
+      "scanner_id": "python",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "python/app.py",
+      "start_line": 13,
+      "end_line": 13,
+      "language": "python",
+      "algorithm": "SHA-256",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "hashlib",
+      "api": "hashlib.sha256",
+      "evidence": "digest = hashlib.sha256(b\"payload\").digest()",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-256 remains suitable for many uses. Grover's algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: hashlib. API: hashlib.sha256.",
+      "migration_candidates": [
+        "SHA-384",
+        "SHA-512"
+      ],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "c8f5904d34aad5b73f85",
+      "rule_id": "python.hashlib.dynamic",
+      "rule_version": "1",
+      "scanner_id": "python",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "python/app.py",
+      "start_line": 14,
+      "end_line": 14,
+      "language": "python",
+      "algorithm": "Unknown",
+      "algorithm_family": "Unknown",
+      "purpose": "hashing",
+      "library": "hashlib",
+      "api": "hashlib.new",
+      "evidence": "dynamic = hashlib.new(dynamic_algorithm_name)",
+      "confidence": "low",
+      "classical_assessment": "unknown",
+      "quantum_assessment": "unknown",
+      "migration_priority": "low",
+      "explanation": "The scanner detected cryptographic API usage but could not resolve the algorithm statically. No algorithm or migration recommendation is guessed. Library: hashlib. API: hashlib.new. Dynamic hash algorithm argument was not statically resolvable.",
+      "migration_candidates": [],
+      "standards": []
+    },
+    {
+      "id": "c4e24da2381d6f8ad48a",
+      "rule_id": "python.hmac",
+      "rule_version": "1",
+      "scanner_id": "python",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "python/app.py",
+      "start_line": 15,
+      "end_line": 15,
+      "language": "python",
+      "algorithm": "HMAC",
+      "algorithm_family": "MAC",
+      "purpose": "mac",
+      "library": "hmac",
+      "api": "hmac.new",
+      "evidence": "mac = hmac.new(b\"key\", b\"payload\", hashlib.sha256)",
+      "confidence": "high",
+      "classical_assessment": "depends-on-underlying-hash",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "HMAC security depends on its underlying hash and key length. It is not directly broken by Shor's algorithm; classify it with the hash that it uses. Library: hmac. API: hmac.new. HMAC hash argument: key.",
+      "migration_candidates": [
+        "HMAC-SHA-256",
+        "HMAC-SHA-384"
+      ],
+      "standards": []
+    },
+    {
+      "id": "6abcb8601cb254f5f332",
+      "rule_id": "python.jwt.algorithm",
+      "rule_version": "1",
+      "scanner_id": "python",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "python/app.py",
+      "start_line": 16,
+      "end_line": 16,
+      "language": "python",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "signing",
+      "library": "pyjwt",
+      "api": "jwt.encode",
+      "evidence": "token = [REDACTED]\"sub\": \"fixture\"}, signing_key, algorithm=\"RS256\")",
+      "confidence": "medium",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "medium",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: pyjwt. API: jwt.encode.",
+      "migration_candidates": [
+        "ML-DSA-65",
+        "SLH-DSA-SHA2-128s"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "8b87857ad81bd0073596",
+      "rule_id": "python.hashlib.dynamic",
+      "rule_version": "1",
+      "scanner_id": "python",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "security/html_injection.py",
+      "start_line": 3,
+      "end_line": 3,
+      "language": "python",
+      "algorithm": "Unknown",
+      "algorithm_family": "Unknown",
+      "purpose": "hashing",
+      "library": "hashlib",
+      "api": "hashlib.new",
+      "evidence": "result = hashlib.new(\"<script>alert(1)</script>\")",
+      "confidence": "low",
+      "classical_assessment": "unknown",
+      "quantum_assessment": "unknown",
+      "migration_priority": "low",
+      "explanation": "The scanner detected cryptographic API usage but could not resolve the algorithm statically. No algorithm or migration recommendation is guessed. Library: hashlib. API: hashlib.new. Dynamic hash algorithm argument was not resolved: <script>alert(1)</script>",
+      "migration_candidates": [],
+      "standards": []
+    },
+    {
+      "id": "85673cf14228de642383",
+      "rule_id": "javascript.crypto.sign",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "typescript/app.ts",
+      "start_line": 3,
+      "end_line": 3,
+      "language": "typescript",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "signing",
+      "library": "node:crypto",
+      "api": "createSign",
+      "evidence": "createSign('RSA-SHA256');",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: createSign.",
+      "migration_candidates": [
+        "ML-DSA-65",
+        "SLH-DSA-SHA2-128s"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "0e12345d7bef87bddd2f",
+      "rule_id": "javascript.crypto.generate_key",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "typescript/app.ts",
+      "start_line": 4,
+      "end_line": 4,
+      "language": "typescript",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "key-generation",
+      "key_size": 2048,
+      "library": "node:crypto",
+      "api": "generateKeyPairSync",
+      "evidence": "generateKeyPairSync('rsa', { modulusLength: 2048 } as any);",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: generateKeyPairSync.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "ML-DSA-65"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    },
+    {
+      "id": "98a35a6a7c8b051c9789",
+      "rule_id": "javascript.crypto.cipher",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "typescript/app.ts",
+      "start_line": 5,
+      "end_line": 5,
+      "language": "typescript",
+      "algorithm": "AES",
+      "algorithm_family": "Symmetric",
+      "purpose": "encryption",
+      "key_size": 256,
+      "library": "node:crypto",
+      "api": "createCipheriv",
+      "evidence": "createCipheriv('aes-256-gcm', key, iv);",
+      "confidence": "high",
+      "classical_assessment": "AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "AES is not broken by Shor's algorithm. Grover's algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: node:crypto. API: createCipheriv.",
+      "migration_candidates": [],
+      "standards": [
+        "NIST FIPS 197"
+      ]
+    },
+    {
+      "id": "242727e99643328a6d5a",
+      "rule_id": "javascript.crypto.create_hash",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "typescript/app.ts",
+      "start_line": 6,
+      "end_line": 6,
+      "language": "typescript",
+      "algorithm": "SHA-256",
+      "algorithm_family": "Hash",
+      "purpose": "hashing",
+      "library": "node:crypto",
+      "api": "createHash",
+      "evidence": "createHash('sha256');",
+      "confidence": "high",
+      "classical_assessment": "generally-suitable",
+      "quantum_assessment": "review",
+      "migration_priority": "low",
+      "explanation": "SHA-256 remains suitable for many uses. Grover's algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: node:crypto. API: createHash.",
+      "migration_candidates": [
+        "SHA-384",
+        "SHA-512"
+      ],
+      "standards": [
+        "NIST FIPS 180-4"
+      ]
+    },
+    {
+      "id": "9657047a67bad02e6bca",
+      "rule_id": "javascript.webcrypto",
+      "rule_version": "1",
+      "scanner_id": "javascript",
+      "scanner_version": "0.1.0",
+      "asset_type": "source",
+      "path": "typescript/app.ts",
+      "start_line": 7,
+      "end_line": 11,
+      "language": "typescript",
+      "algorithm": "RSA",
+      "algorithm_family": "RSA",
+      "purpose": "key-transport",
+      "key_size": 4096,
+      "library": "node:crypto",
+      "api": "crypto.subtle.generateKey",
+      "evidence": "const key2 = await crypto.subtle.generateKey( { name: 'RSA-OAEP', modulusLength: 4096 }, true,",
+      "confidence": "high",
+      "classical_assessment": "depends-on-key-size",
+      "quantum_assessment": "vulnerable",
+      "migration_priority": "high",
+      "explanation": "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.subtle.generateKey. Web Crypto operation: generatekey.",
+      "migration_candidates": [
+        "ML-KEM-768",
+        "X25519MLKEM768"
+      ],
+      "standards": [
+        "NIST FIPS 203",
+        "NIST FIPS 204"
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "algorithm": "AES",
+      "display_name": "AES",
+      "family": "Symmetric",
+      "count": 2,
+      "purposes": [
+        "encryption"
+      ],
+      "quantum_assessment": "review",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "AES",
+      "display_name": "AES-256",
+      "family": "Symmetric",
+      "count": 6,
+      "purposes": [
+        "encryption"
+      ],
+      "quantum_assessment": "review",
+      "highest_priority": "low",
+      "key_sizes": [
+        256
+      ],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "EC",
+      "display_name": "EC (P-256)",
+      "family": "ECC",
+      "count": 1,
+      "purposes": [
+        "key-generation"
+      ],
+      "quantum_assessment": "vulnerable",
+      "highest_priority": "high",
+      "key_sizes": [],
+      "curves": [
+        "P-256"
+      ],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "ECDH",
+      "display_name": "ECDH",
+      "family": "ECC",
+      "count": 2,
+      "purposes": [
+        "key-agreement"
+      ],
+      "quantum_assessment": "vulnerable",
+      "highest_priority": "high",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "ECDH",
+      "display_name": "ECDH (P-256)",
+      "family": "ECC",
+      "count": 2,
+      "purposes": [
+        "key-agreement"
+      ],
+      "quantum_assessment": "vulnerable",
+      "highest_priority": "high",
+      "key_sizes": [],
+      "curves": [
+        "P-256"
+      ],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "ECDSA",
+      "display_name": "ECDSA (P-256)",
+      "family": "ECC",
+      "count": 3,
+      "purposes": [
+        "signing",
+        "key-generation",
+        "authentication"
+      ],
+      "quantum_assessment": "vulnerable",
+      "highest_priority": "high",
+      "key_sizes": [],
+      "curves": [
+        "P-256"
+      ],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "Ed25519",
+      "display_name": "Ed25519",
+      "family": "ECC",
+      "count": 6,
+      "purposes": [
+        "signing",
+        "key-generation",
+        "authentication"
+      ],
+      "quantum_assessment": "vulnerable",
+      "highest_priority": "high",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "HMAC",
+      "display_name": "HMAC",
+      "family": "MAC",
+      "count": 2,
+      "purposes": [
+        "mac"
+      ],
+      "quantum_assessment": "review",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "RSA",
+      "display_name": "RSA",
+      "family": "RSA",
+      "count": 6,
+      "purposes": [
+        "signing",
+        "authentication"
+      ],
+      "quantum_assessment": "vulnerable",
+      "highest_priority": "high",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "RSA",
+      "display_name": "RSA-2048",
+      "family": "RSA",
+      "count": 6,
+      "purposes": [
+        "key-generation",
+        "authentication"
+      ],
+      "quantum_assessment": "vulnerable",
+      "highest_priority": "high",
+      "key_sizes": [
+        2048
+      ],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "RSA",
+      "display_name": "RSA-4096",
+      "family": "RSA",
+      "count": 1,
+      "purposes": [
+        "key-transport"
+      ],
+      "quantum_assessment": "vulnerable",
+      "highest_priority": "high",
+      "key_sizes": [
+        4096
+      ],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "SHA-256",
+      "display_name": "SHA-256",
+      "family": "Hash",
+      "count": 9,
+      "purposes": [
+        "hashing"
+      ],
+      "quantum_assessment": "review",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "SHA-384",
+      "display_name": "SHA-384",
+      "family": "Hash",
+      "count": 3,
+      "purposes": [
+        "hashing"
+      ],
+      "quantum_assessment": "review",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "TLS 1.2",
+      "display_name": "TLS 1.2",
+      "family": "Protocol",
+      "count": 2,
+      "purposes": [
+        "encryption"
+      ],
+      "quantum_assessment": "review",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "TLS 1.3",
+      "display_name": "TLS 1.3",
+      "family": "Protocol",
+      "count": 2,
+      "purposes": [
+        "encryption"
+      ],
+      "quantum_assessment": "review",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "Unknown",
+      "display_name": "Unknown",
+      "family": "Unknown",
+      "count": 2,
+      "purposes": [
+        "hashing"
+      ],
+      "quantum_assessment": "unknown",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "X25519",
+      "display_name": "X25519",
+      "family": "ECC",
+      "count": 4,
+      "purposes": [
+        "key-agreement"
+      ],
+      "quantum_assessment": "vulnerable",
+      "highest_priority": "high",
+      "key_sizes": [],
+      "curves": [
+        "X25519"
+      ],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "cryptography",
+      "display_name": "cryptography",
+      "family": "Cryptographic library",
+      "count": 1,
+      "purposes": [
+        "unknown"
+      ],
+      "quantum_assessment": "unknown",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "golang.org/x/crypto",
+      "display_name": "golang.org/x/crypto",
+      "family": "Cryptographic library",
+      "count": 1,
+      "purposes": [
+        "unknown"
+      ],
+      "quantum_assessment": "unknown",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "jsonwebtoken",
+      "display_name": "jsonwebtoken",
+      "family": "Cryptographic library",
+      "count": 1,
+      "purposes": [
+        "unknown"
+      ],
+      "quantum_assessment": "unknown",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "node-forge",
+      "display_name": "node-forge",
+      "family": "Cryptographic library",
+      "count": 1,
+      "purposes": [
+        "unknown"
+      ],
+      "quantum_assessment": "unknown",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "pyjwt",
+      "display_name": "pyjwt",
+      "family": "Cryptographic library",
+      "count": 1,
+      "purposes": [
+        "unknown"
+      ],
+      "quantum_assessment": "unknown",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    },
+    {
+      "algorithm": "rustls",
+      "display_name": "rustls",
+      "family": "Cryptographic library",
+      "count": 1,
+      "purposes": [
+        "unknown"
+      ],
+      "quantum_assessment": "unknown",
+      "highest_priority": "low",
+      "key_sizes": [],
+      "curves": [],
+      "parameter_sets": []
+    }
+  ],
+  "summary": {
+    "total_assets": 65,
+    "quantum_vulnerable": 31,
+    "standardized_pqc": 0,
+    "hybrid": 0,
+    "requires_review": 26,
+    "classically_weak": 0,
+    "unknown": 8,
+    "migration_candidates": 46,
+    "by_priority": {
+      "high": 30,
+      "low": 34,
+      "medium": 1
+    },
+    "by_confidence": {
+      "high": 56,
+      "low": 8,
+      "medium": 1
+    },
+    "readiness": {
+      "score": 0,
+      "status": "early",
+      "formula": "score = round(100 * (PQC + 0.5 * hybrid) / (vulnerable + PQC + hybrid)); asymmetric findings only; unknown and review-only assets excluded; at least 3 classified asymmetric assets are required.",
+      "basis": "31 classified asymmetric assets: 31 vulnerable, 0 standardized PQC, 0 hybrid; 0 ambiguous public-key assets excluded."
+    }
+  },
+  "stats": {
+    "files_discovered": 21,
+    "files_scanned": 21,
+    "files_skipped": 0,
+    "bytes_scanned": 5804,
+    "skipped": {},
+    "warnings": [
+      {
+        "message": "security/malformed.crt: file has a certificate-like extension but no supported key material"
+      },
+      {
+        "message": "security/private_key.pem: private key material was detected and skipped"
+      }
+    ],
+    "complete": false,
+    "duration_ms": 20
+  }
+}

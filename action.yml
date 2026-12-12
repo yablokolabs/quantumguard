@@ -1,0 +1,62 @@
+name: QuantumGuard
+description: Local-first cryptographic inventory and post-quantum migration report
+author: Yabloko Labs
+
+inputs:
+  path:
+    description: Repository or directory to scan
+    required: false
+    default: .
+  format:
+    description: Report format (terminal, json, sarif, cbom or html)
+    required: false
+    default: sarif
+  output:
+    description: Report output path
+    required: false
+    default: quantumguard.sarif
+  fail-on:
+    description: Optional migration-priority threshold (none, low, medium, high or critical)
+    required: false
+    default: ""
+
+outputs:
+  report:
+    description: Path to the generated report
+    value: ${{ steps.scan.outputs.report }}
+
+runs:
+  using: composite
+  steps:
+    - name: Build QuantumGuard
+      shell: bash
+      run: |
+        set -euo pipefail
+        cargo install --locked \
+          --path "$GITHUB_ACTION_PATH/crates/qg-cli" \
+          --bin quantumguard \
+          --root "$RUNNER_TEMP/quantumguard-cli"
+    - name: Scan repository
+      id: scan
+      shell: bash
+      env:
+        QG_PATH: ${{ inputs.path }}
+        QG_FORMAT: ${{ inputs.format }}
+        QG_OUTPUT: ${{ inputs.output }}
+        QG_FAIL_ON: ${{ inputs.fail-on }}
+      run: |
+        set -euo pipefail
+        bin="$RUNNER_TEMP/quantumguard-cli/bin/quantumguard"
+        if [ ! -x "$bin" ] && [ -x "$bin.exe" ]; then
+          bin="$bin.exe"
+        fi
+        args=(scan "$QG_PATH" --format "$QG_FORMAT" -o "$QG_OUTPUT")
+        if [ -n "$QG_FAIL_ON" ]; then
+          args+=(--fail-on "$QG_FAIL_ON")
+        fi
+        "$bin" "${args[@]}"
+        printf 'report=%s\n' "$QG_OUTPUT" >> "$GITHUB_OUTPUT"
+
+branding:
+  icon: shield
+  color: purple

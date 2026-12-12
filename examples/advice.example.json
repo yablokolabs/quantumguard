@@ -1,0 +1,14 @@
+{
+  "schema_version": "quantumguard.advice/v1",
+  "generated_at": "2026-12-12T00:00:00Z",
+  "provider": "example",
+  "model": "not-a-real-model",
+  "target": "fixtures",
+  "policy_version": "2026.12.1",
+  "summary": "Illustrative schema example only. No provider was called and no model generated this text.",
+  "recommendations": [],
+  "limitations": [
+    "This file documents the advice schema; it is not a model result or a migration recommendation.",
+    "AI advice is advisory and does not modify deterministic scanner findings."
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yablokolabs/quantumguard/schemas/scan-report.schema.json",
+  "title": "QuantumGuard scan report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "tool", "generated_at", "target", "findings", "inventory", "summary", "stats"],
+  "properties": {
+    "schema_version": { "const": "quantumguard.scan/v1" },
+    "tool": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "version", "policy_version"],
+      "properties": {
+        "name": { "type": "string" },
+        "version": { "type": "string" },
+        "policy_version": { "type": "string" }
+      }
+    },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "target": { "type": "string" },
+    "findings": { "type": "array", "items": { "$ref": "finding.schema.json" } },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "algorithm",
+          "display_name",
+          "family",
+          "count",
+          "purposes",
+          "quantum_assessment",
+          "highest_priority",
+          "key_sizes",
+          "curves",
+          "parameter_sets"
+        ],
+        "properties": {
+          "algorithm": { "type": "string" },
+          "display_name": { "type": "string" },
+          "family": { "type": "string" },
+          "count": { "type": "integer", "minimum": 0 },
+          "purposes": { "type": "array", "items": { "type": "string" } },
+          "quantum_assessment": { "type": "string" },
+          "highest_priority": { "type": "string" },
+          "key_sizes": { "type": "array", "items": { "type": "integer" } },
+          "curves": { "type": "array", "items": { "type": "string" } },
+          "parameter_sets": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "total_assets",
+        "quantum_vulnerable",
+        "standardized_pqc",
+        "hybrid",
+        "requires_review",
+        "classically_weak",
+        "unknown",
+        "migration_candidates",
+        "by_priority",
+        "by_confidence",
+        "readiness"
+      ],
+      "properties": {
+        "total_assets": { "type": "integer", "minimum": 0 },
+        "quantum_vulnerable": { "type": "integer", "minimum": 0 },
+        "standardized_pqc": { "type": "integer", "minimum": 0 },
+        "hybrid": { "type": "integer", "minimum": 0 },
+        "requires_review": { "type": "integer", "minimum": 0 },
+        "classically_weak": { "type": "integer", "minimum": 0 },
+        "unknown": { "type": "integer", "minimum": 0 },
+        "migration_candidates": { "type": "integer", "minimum": 0 },
+        "by_priority": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "by_confidence": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "readiness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "formula", "basis"],
+          "properties": {
+            "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+            "status": { "type": "string" },
+            "formula": { "type": "string" },
+            "basis": { "type": "string" }
+          }
+        }
+      }
+    },
+    "stats": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "files_discovered",
+        "files_scanned",
+        "files_skipped",
+        "bytes_scanned",
+        "skipped",
+        "warnings",
+        "complete",
+        "duration_ms"
+      ],
+      "properties": {
+        "files_discovered": { "type": "integer", "minimum": 0 },
+        "files_scanned": { "type": "integer", "minimum": 0 },
+        "files_skipped": { "type": "integer", "minimum": 0 },
+        "bytes_scanned": { "type": "integer", "minimum": 0 },
+        "skipped": {
+          "type": "object",
+          "additionalProperties": { "type": "integer", "minimum": 0 }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["message"],
+            "properties": {
+              "path": { "type": "string" },
+              "message": { "type": "string" }
+            }
+          }
+        },
+        "complete": { "type": "boolean" },
+        "duration_ms": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}

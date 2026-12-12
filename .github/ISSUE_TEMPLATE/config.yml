@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability
+    url: https://github.com/yablokolabs/quantumguard/security/advisories/new
+    about: Report vulnerabilities privately; do not open a public issue.
+  - name: Documentation and known limitations
+    url: https://github.com/yablokolabs/quantumguard/blob/main/docs/limitations.md
+    about: Read the documented scanner and provider limitations before filing.

@@ -1,0 +1,16 @@
+[package]
+name = "qg-discovery"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+globset.workspace = true
+ignore.workspace = true
+qg-core = { path = "../qg-core" }
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

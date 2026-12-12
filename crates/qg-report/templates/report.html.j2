@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<title>QuantumGuard report — {{ report.target }}</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #121a30;
+    --panel-2: #17223d;
+    --text: #e8edf8;
+    --muted: #9aa8c4;
+    --line: #26334f;
+    --accent: #66e3c4;
+    --accent-2: #7aa7ff;
+    --critical: #ff6b6b;
+    --high: #ff9f43;
+    --medium: #ffd166;
+    --low: #8ecae6;
+    --none: #8b98b3;
+    --pqc: #66e3c4;
+    --vulnerable: #ff7b72;
+    --review: #ffd166;
+    --unknown: #b8c2d6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  h1 { font-size: 30px; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-size: 20px; margin: 34px 0 14px; }
+  h3 { font-size: 16px; margin: 0 0 8px; }
+  .tagline { color: var(--muted); margin: 0 0 24px; }
+  .pill { display: inline-block; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .card .value { font-size: 28px; font-weight: 700; margin-top: 4px; }
+  .readiness { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(120deg, rgba(102,227,196,.10), rgba(122,167,255,.06)); }
+  .readiness .score { font-size: 42px; font-weight: 800; color: var(--accent); }
+  .readiness .basis { color: var(--muted); max-width: 760px; font-size: 13px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; background: var(--panel-2); }
+  tr:last-child td { border-bottom: 0; }
+  code { background: #0a0f1c; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; word-break: break-word; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 16px; }
+  .controls input, .controls select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; font: inherit; }
+  .controls input { flex: 1 1 280px; }
+  .findings { display: grid; gap: 12px; }
+  .finding { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--none); border-radius: 10px; padding: 15px 17px; }
+  .finding[data-priority="critical"] { border-left-color: var(--critical); }
+  .finding[data-priority="high"] { border-left-color: var(--high); }
+  .finding[data-priority="medium"] { border-left-color: var(--medium); }
+  .finding[data-priority="low"] { border-left-color: var(--low); }
+  .finding-head { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+  .finding-head .alg { font-size: 17px; font-weight: 700; }
+  .badge { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border: 1px solid transparent; color: #07101f; background: var(--none); }
+  .badge[data-priority="critical"] { background: var(--critical); }
+  .badge[data-priority="high"] { background: var(--high); }
+  .badge[data-priority="medium"] { background: var(--medium); }
+  .badge[data-priority="low"] { background: var(--low); }
+  .badge.quantum[data-quantum="vulnerable"] { background: var(--vulnerable); }
+  .badge.quantum[data-quantum="pqc"] { background: var(--pqc); }
+  .badge.quantum[data-quantum="hybrid"] { background: var(--accent-2); }
+  .badge.quantum[data-quantum="review"] { background: var(--review); }
+  .badge.quantum[data-quantum="classically-weak"] { background: var(--critical); }
+  .badge.quantum[data-quantum="unknown"] { background: var(--unknown); }
+  .meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .finding p { margin: 9px 0 0; color: #cdd7eb; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .chip { border: 1px solid var(--line); background: var(--panel-2); border-radius: 7px; padding: 3px 8px; font-size: 12px; color: var(--text); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--accent-2); font-size: 13px; }
+  .detail { margin-top: 8px; }
+  .warnings ul { margin: 8px 0 0; padding-left: 20px; color: #f3c7a8; }
+  .empty { padding: 26px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; }
+  .footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  @media print {
+    body { background: #fff; color: #111; }
+    .card, table, .finding, .readiness { background: #fff; border-color: #ccc; }
+    .controls { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>QuantumGuard</h1>
+    <span class="pill">v{{ report.tool.version }}</span>
+    <span class="pill">policy {{ report.tool.policy_version }}</span>
+    <span class="pill">{{ report.target }}</span>
+  </header>
+  <p class="tagline">Cryptographic inventory and post-quantum migration assessment. Generated locally; no source code was transmitted.</p>
+
+  <section class="grid" aria-label="Summary">
+    <div class="card"><div class="label">Cryptographic assets</div><div class="value">{{ report.summary.total_assets }}</div></div>
+    <div class="card"><div class="label">Quantum-vulnerable</div><div class="value" style="color: var(--vulnerable)">{{ report.summary.quantum_vulnerable }}</div></div>
+    <div class="card"><div class="label">Standardized PQC</div><div class="value" style="color: var(--pqc)">{{ report.summary.standardized_pqc }}</div></div>
+    <div class="card"><div class="label">Hybrid</div><div class="value" style="color: var(--accent-2)">{{ report.summary.hybrid }}</div></div>
+    <div class="card"><div class="label">Review</div><div class="value" style="color: var(--review)">{{ report.summary.requires_review }}</div></div>
+    <div class="card"><div class="label">Classically weak</div><div class="value" style="color: var(--critical)">{{ report.summary.classically_weak }}</div></div>
+    <div class="card"><div class="label">Migration candidates</div><div class="value">{{ report.summary.migration_candidates }}</div></div>
+  </section>
+
+  <section class="readiness" aria-label="Readiness">
+    <div>
+      <div class="label muted small">Post-quantum readiness</div>
+      {% if has_readiness_score %}
+      <div class="score">{{ readiness_display }}</div>
+      {% else %}
+      <div class="score" style="font-size: 24px">Insufficient data</div>
+      {% endif %}
+    </div>
+    <div class="basis">
+      <strong>{{ report.summary.readiness.status }}</strong><br>
+      {{ report.summary.readiness.basis }}<br>
+      <span class="small">Formula: {{ report.summary.readiness.formula }}</span>
+    </div>
+  </section>
+
+  <h2>Cryptographic inventory</h2>
+  {% if report.inventory | length > 0 %}
+  <table>
+    <thead><tr><th>Algorithm</th><th>Family</th><th>Count</th><th>Purpose</th><th>Assessment</th><th>Highest priority</th></tr></thead>
+    <tbody>
+    {% for item in report.inventory %}
+      <tr>
+        <td><strong>{{ item.display_name }}</strong></td>
+        <td>{{ item.family }}</td>
+        <td>{{ item.count }}</td>
+        <td>{% for purpose in item.purposes %}{{ purpose }}{% if not loop.last %}, {% endif %}{% endfor %}</td>
+        <td><span class="badge quantum" data-quantum="{{ item.quantum_assessment }}">{{ item.quantum_assessment }}</span></td>
+        <td><span class="badge" data-priority="{{ item.highest_priority }}">{{ item.highest_priority }}</span></td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <div class="empty">No cryptographic assets were discovered.</div>
+  {% endif %}
+
+  <h2>Findings ({{ report.findings | length }})</h2>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search algorithm, path, purpose, evidence…" aria-label="Search findings">
+    <select id="priority" aria-label="Filter by priority">
+      <option value="">All priorities</option>
+      <option value="critical">Critical</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+      <option value="none">None</option>
+    </select>
+    <select id="quantum" aria-label="Filter by quantum assessment">
+      <option value="">All assessments</option>
+      <option value="vulnerable">Vulnerable</option>
+      <option value="pqc">Post-quantum</option>
+      <option value="hybrid">Hybrid</option>
+      <option value="review">Review</option>
+      <option value="classically-weak">Classically weak</option>
+      <option value="unknown">Unknown</option>
+    </select>
+  </div>
+  <div class="findings" id="findings">
+  {% for finding in report.findings %}
+    <article class="finding" data-priority="{{ finding.migration_priority }}" data-quantum="{{ finding.quantum_assessment }}" data-search="{{ finding.algorithm }} {{ finding.path }} {{ finding.purpose }} {{ finding.evidence }} {{ finding.explanation }}">
+      <div class="finding-head">
+        <span class="alg">
+          {{ finding.algorithm }}{% if finding.curve %} ({{ finding.curve }}){% elif finding.parameter_set %}-{{ finding.parameter_set }}{% elif finding.key_size %}-{{ finding.key_size }}{% endif %}
+        </span>
+        <span class="badge" data-priority="{{ finding.migration_priority }}">{{ finding.migration_priority }}</span>
+        <span class="badge quantum" data-quantum="{{ finding.quantum_assessment }}">{{ finding.quantum_assessment }}</span>
+        <span class="meta">{{ finding.confidence }} confidence</span>
+      </div>
+      <div class="meta"><code>{{ finding.path }}:{{ finding.start_line }}</code> · {{ finding.purpose }} · {{ finding.asset_type }} · {{ finding.scanner_id }}</div>
+      <p>{{ finding.explanation }}</p>
+      {% if finding.evidence %}
+      <div class="detail"><code>{{ finding.evidence }}</code></div>
+      {% endif %}
+      {% if finding.migration_candidates | length > 0 %}
+      <div class="chips">
+        {% for candidate in finding.migration_candidates %}<span class="chip">{{ candidate }}</span>{% endfor %}
+      </div>
+      {% endif %}
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> {{ finding.classical_assessment }}</div>
+          <div><span class="muted">Rule:</span> {{ finding.rule_id }} (v{{ finding.rule_version }}) · <span class="muted">Scanner:</span> {{ finding.scanner_id }} {{ finding.scanner_version }}</div>
+          {% if finding.library %}<div><span class="muted">Library/API:</span> {{ finding.library }}{% if finding.api %} · {{ finding.api }}{% endif %}</div>{% endif %}
+          {% if finding.standards | length > 0 %}<div><span class="muted">Standards:</span> {{ finding.standards | join(", ") }}</div>{% endif %}
+          <div><span class="muted">Fingerprint:</span> <code>{{ finding.id }}</code></div>
+        </div>
+      </details>
+    </article>
+  {% endfor %}
+  </div>
+  <div class="empty" id="empty" style="display: none">No findings match the current filters.</div>
+
+  <h2>Scan coverage</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Files</h3>
+      <div class="small">
+        <div>Discovered: {{ report.stats.files_discovered }}</div>
+        <div>Scanned: {{ report.stats.files_scanned }}</div>
+        <div>Skipped: {{ report.stats.files_skipped }}</div>
+        <div>Bytes scanned: {{ report.stats.bytes_scanned }}</div>
+        <div>Duration: {{ report.stats.duration_ms }} ms</div>
+        <div>Complete: <strong>{{ report.stats.complete }}</strong></div>
+      </div>
+      {% if skipped_rows | length > 0 %}
+      <div class="detail small">
+        {% for row in skipped_rows %}
+        <div><span class="muted">{{ row.reason }}:</span> {{ row.count }}</div>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    <div class="card warnings">
+      <h3>Warnings</h3>
+      {% if report.stats.warnings | length > 0 %}
+      <ul>
+      {% for warning in report.stats.warnings %}
+        <li>{{ warning.message }}{% if warning.path %} <code>{{ warning.path }}</code>{% endif %}</li>
+      {% endfor %}
+      </ul>
+      {% else %}
+      <p class="muted small">No scan warnings.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <h2>Limitations</h2>
+  <div class="card small">
+    <p>QuantumGuard performs syntactic detection and deterministic policy evaluation. It does not execute repository code, perform interprocedural data-flow analysis, prove that a detected API is reachable, or establish complete cryptographic coverage. Dynamic algorithm choices are reported as unknown. Dependency presence is not proof of algorithm use. Certificates and public keys are parsed without private-key access.</p>
+    <p>Post-quantum readiness is a transparent inventory metric, not a probability of surviving an attack and not a compliance certification. A high score does not mean a system is quantum-safe. Review findings and deployment context before making migration decisions.</p>
+  </div>
+
+  <div class="footer">
+    QuantumGuard v{{ report.tool.version }} · policy {{ report.tool.policy_version }} · generated {{ report.generated_at }} · scan data remains local. This report contains no private keys and no telemetry is collected.
+  </div>
+</main>
+<script>
+  const search = document.getElementById('search');
+  const priority = document.getElementById('priority');
+  const quantum = document.getElementById('quantum');
+  const findings = Array.from(document.querySelectorAll('.finding'));
+  const empty = document.getElementById('empty');
+  function applyFilters() {
+    const term = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const finding of findings) {
+      const text = (finding.dataset.search || '').toLowerCase();
+      const matchesText = !term || text.includes(term);
+      const matchesPriority = !priority.value || finding.dataset.priority === priority.value;
+      const matchesQuantum = !quantum.value || finding.dataset.quantum === quantum.value;
+      const visible = matchesText && matchesPriority && matchesQuantum;
+      finding.style.display = visible ? '' : 'none';
+      if (visible) shown++;
+    }
+    empty.style.display = shown === 0 && findings.length > 0 ? '' : 'none';
+  }
+  search.addEventListener('input', applyFilters);
+  priority.addEventListener('change', applyFilters);
+  quantum.addEventListener('change', applyFilters);
+</script>
+</body>
+</html>

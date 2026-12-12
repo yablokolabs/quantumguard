@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/yablokolabs/quantumguard/schemas/finding.schema.json",
+  "title": "QuantumGuard finding",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "rule_id",
+    "rule_version",
+    "scanner_id",
+    "scanner_version",
+    "asset_type",
+    "path",
+    "start_line",
+    "end_line",
+    "language",
+    "algorithm",
+    "algorithm_family",
+    "purpose",
+    "evidence",
+    "confidence",
+    "classical_assessment",
+    "quantum_assessment",
+    "migration_priority",
+    "explanation",
+    "migration_candidates",
+    "standards"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{20}$",
+      "description": "Deterministic fingerprint derived from stable detection fields."
+    },
+    "rule_id": { "type": "string", "minLength": 1 },
+    "rule_version": { "type": "string", "minLength": 1 },
+    "scanner_id": { "type": "string", "minLength": 1 },
+    "scanner_version": { "type": "string", "minLength": 1 },
+    "asset_type": {
+      "type": "string",
+      "enum": ["source", "certificate", "public-key", "configuration", "dependency"]
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1,
+      "not": { "pattern": "(^|/)\\.\\.(/|$)" },
+      "description": "Repository-relative, slash-separated path."
+    },
+    "start_line": { "type": "integer", "minimum": 1 },
+    "end_line": { "type": "integer", "minimum": 1 },
+    "language": {
+      "type": "string",
+      "enum": ["python", "javascript", "typescript", "go", "certificate", "configuration", "dependency", "unknown"]
+    },
+    "algorithm": { "type": "string", "minLength": 1 },
+    "algorithm_family": { "type": "string", "minLength": 1 },
+    "purpose": {
+      "type": "string",
+      "enum": [
+        "key-agreement",
+        "key-transport",
+        "signing",
+        "encryption",
+        "hashing",
+        "key-derivation",
+        "mac",
+        "key-generation",
+        "authentication",
+        "randomness",
+        "unknown"
+      ]
+    },
+    "key_size": { "type": "integer", "minimum": 1 },
+    "curve": { "type": "string" },
+    "parameter_set": { "type": "string" },
+    "library": { "type": "string" },
+    "api": { "type": "string" },
+    "evidence": { "type": "string", "maxLength": 500 },
+    "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+    "classical_assessment": { "type": "string" },
+    "quantum_assessment": {
+      "type": "string",
+      "enum": ["vulnerable", "pqc", "hybrid", "review", "classically-weak", "unknown"]
+    },
+    "migration_priority": {
+      "type": "string",
+      "enum": ["none", "low", "medium", "high", "critical"]
+    },
+    "explanation": { "type": "string" },
+    "migration_candidates": { "type": "array", "items": { "type": "string" } },
+    "standards": { "type": "array", "items": { "type": "string" } }
+  }
+}

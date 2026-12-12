@@ -1,0 +1,22 @@
+[package]
+name = "qg-scanner"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+base64.workspace = true
+qg-core = { path = "../qg-core" }
+qg-parser = { path = "../qg-parser" }
+rayon.workspace = true
+regex.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+toml.workspace = true
+tree-sitter.workspace = true
+x509-parser.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

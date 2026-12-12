@@ -1,0 +1,11 @@
+target
+.git
+.github
+docs
+examples
+fixtures
+schemas
+target
+*.md
+!README.md
+!LICENSE

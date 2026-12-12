@@ -1,0 +1,342 @@
+# QuantumGuard cryptographic policy database.
+# Versioned, deterministic classification rules. This file is embedded into the
+# binary at build time. It is a policy aid, not a certification.
+
+version = "2026.12.1"
+
+[[rule]]
+algorithm = "RSA"
+family = "RSA"
+quantum = "vulnerable"
+classical = "depends-on-key-size"
+summary = "RSA public-key cryptography is broken by Shor's algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance."
+minimum_secure_key_size = 2048
+standards = ["NIST FIPS 203", "NIST FIPS 204"]
+[rule.migrations]
+signing = ["ML-DSA-65", "SLH-DSA-SHA2-128s"]
+key-agreement = ["ML-KEM-768", "X25519MLKEM768"]
+key-transport = ["ML-KEM-768", "X25519MLKEM768"]
+encryption = ["ML-KEM-768"]
+key-generation = ["ML-KEM-768", "ML-DSA-65"]
+authentication = ["ML-DSA-65"]
+unknown = ["ML-KEM-768", "ML-DSA-65"]
+
+[[rule]]
+algorithm = "DSA"
+family = "DSA"
+quantum = "vulnerable"
+classical = "deprecated"
+summary = "DSA signatures are broken by Shor's algorithm and the algorithm is deprecated for new designs."
+minimum_secure_key_size = 2048
+standards = ["NIST FIPS 204"]
+[rule.migrations]
+signing = ["ML-DSA-65", "SLH-DSA-SHA2-128s"]
+authentication = ["ML-DSA-65"]
+key-generation = ["ML-DSA-65"]
+unknown = ["ML-DSA-65"]
+
+[[rule]]
+algorithm = "ECDSA"
+family = "ECC"
+quantum = "vulnerable"
+classical = "secure-with-approved-curves"
+summary = "ECDSA signatures are broken by Shor's algorithm. Curve choice remains a separate classical-security consideration."
+standards = ["NIST FIPS 204"]
+[rule.migrations]
+signing = ["ML-DSA-65", "SLH-DSA-SHA2-128s"]
+authentication = ["ML-DSA-65"]
+key-generation = ["ML-DSA-65"]
+unknown = ["ML-DSA-65"]
+
+[[rule]]
+algorithm = "ECDH"
+family = "ECC"
+quantum = "vulnerable"
+classical = "secure-with-approved-curves"
+summary = "ECDH key agreement is broken by Shor's algorithm. A post-quantum KEM or a hybrid KEM construction is required."
+standards = ["NIST FIPS 203"]
+[rule.migrations]
+key-agreement = ["ML-KEM-768", "X25519MLKEM768"]
+key-transport = ["ML-KEM-768", "X25519MLKEM768"]
+encryption = ["ML-KEM-768"]
+key-generation = ["ML-KEM-768"]
+unknown = ["ML-KEM-768"]
+
+[[rule]]
+algorithm = "EC"
+family = "ECC"
+quantum = "vulnerable"
+classical = "depends-on-curve"
+summary = "Elliptic-curve keys are broken by Shor's algorithm. The repository does not determine whether these keys are used for signatures or key agreement."
+standards = ["NIST FIPS 203", "NIST FIPS 204"]
+[rule.migrations]
+signing = ["ML-DSA-65"]
+key-agreement = ["ML-KEM-768"]
+key-generation = ["ML-KEM-768", "ML-DSA-65"]
+unknown = ["ML-KEM-768", "ML-DSA-65"]
+
+[[rule]]
+algorithm = "Ed25519"
+family = "ECC"
+quantum = "vulnerable"
+classical = "secure-with-approved-curves"
+summary = "Ed25519 signatures are broken by Shor's algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements."
+standards = ["NIST FIPS 204", "NIST FIPS 205"]
+[rule.migrations]
+signing = ["ML-DSA-65", "SLH-DSA-SHA2-128s"]
+authentication = ["ML-DSA-65"]
+key-generation = ["ML-DSA-65"]
+unknown = ["ML-DSA-65"]
+
+[[rule]]
+algorithm = "X25519"
+family = "ECC"
+quantum = "vulnerable"
+classical = "secure-with-approved-curves"
+summary = "X25519 key agreement is broken by Shor's algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction."
+standards = ["NIST FIPS 203"]
+[rule.migrations]
+key-agreement = ["ML-KEM-768", "X25519MLKEM768"]
+key-transport = ["ML-KEM-768", "X25519MLKEM768"]
+key-generation = ["ML-KEM-768"]
+unknown = ["ML-KEM-768"]
+
+[[rule]]
+algorithm = "DH"
+family = "Finite-field"
+quantum = "vulnerable"
+classical = "depends-on-group-size"
+summary = "Finite-field Diffie-Hellman is broken by Shor's algorithm. Replace key agreement with ML-KEM or a hybrid KEM construction."
+minimum_secure_key_size = 2048
+standards = ["NIST FIPS 203"]
+[rule.migrations]
+key-agreement = ["ML-KEM-768", "X25519MLKEM768"]
+key-generation = ["ML-KEM-768"]
+unknown = ["ML-KEM-768"]
+
+[[rule]]
+algorithm = "AES"
+family = "Symmetric"
+quantum = "review"
+classical = "depends-on-key-size"
+summary = "AES is not broken by Shor's algorithm. Grover's algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required."
+standards = ["NIST FIPS 197"]
+[rule.migrations]
+encryption = ["AES-256-GCM"]
+unknown = ["AES-256-GCM"]
+
+[[rule]]
+algorithm = "ChaCha20-Poly1305"
+family = "Symmetric"
+quantum = "review"
+classical = "generally-suitable"
+summary = "ChaCha20-Poly1305 is a symmetric authenticated cipher. It is not broken by Shor's algorithm; large data-lifetime margins should be reviewed."
+[rule.migrations]
+encryption = ["ChaCha20-Poly1305 with 256-bit keys"]
+
+[[rule]]
+algorithm = "SHA-1"
+family = "Hash"
+quantum = "classically-weak"
+classical = "weak"
+summary = "SHA-1 has practical collision attacks and is unsuitable for signatures or other collision-sensitive uses."
+standards = ["NIST SP 800-131A Rev. 2"]
+[rule.migrations]
+hashing = ["SHA-256", "SHA-384"]
+signing = ["SHA-256", "SHA-384"]
+
+[[rule]]
+algorithm = "SHA-256"
+family = "Hash"
+quantum = "review"
+classical = "generally-suitable"
+summary = "SHA-256 remains suitable for many uses. Grover's algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512."
+standards = ["NIST FIPS 180-4"]
+[rule.migrations]
+hashing = ["SHA-384", "SHA-512"]
+
+[[rule]]
+algorithm = "SHA-384"
+family = "Hash"
+quantum = "review"
+classical = "generally-suitable"
+summary = "SHA-384 provides a larger quantum security margin than SHA-256 and is generally suitable where its output size is acceptable."
+standards = ["NIST FIPS 180-4"]
+
+[[rule]]
+algorithm = "SHA-512"
+family = "Hash"
+quantum = "review"
+classical = "generally-suitable"
+summary = "SHA-512 provides a larger quantum security margin than SHA-256 and is generally suitable where its output size is acceptable."
+standards = ["NIST FIPS 180-4"]
+
+[[rule]]
+algorithm = "SHA-3-256"
+family = "Hash"
+quantum = "review"
+classical = "generally-suitable"
+summary = "SHA3-256 is not broken by Shor's algorithm; its generic quantum preimage margin should be reviewed for long-lived uses."
+standards = ["NIST FIPS 202"]
+
+[[rule]]
+algorithm = "SHA-3-512"
+family = "Hash"
+quantum = "review"
+classical = "generally-suitable"
+summary = "SHA3-512 provides a larger generic quantum security margin and is generally suitable for long-lived hashing."
+standards = ["NIST FIPS 202"]
+
+[[rule]]
+algorithm = "MD5"
+family = "Hash"
+quantum = "classically-weak"
+classical = "broken"
+summary = "MD5 is cryptographically broken for collision resistance and must not be used for signatures, certificates or integrity decisions."
+standards = ["NIST SP 800-131A Rev. 2"]
+[rule.migrations]
+hashing = ["SHA-256", "SHA-384"]
+signing = ["SHA-256", "SHA-384"]
+
+[[rule]]
+algorithm = "HMAC"
+family = "MAC"
+quantum = "review"
+classical = "depends-on-underlying-hash"
+summary = "HMAC security depends on its underlying hash and key length. It is not directly broken by Shor's algorithm; classify it with the hash that it uses."
+[rule.migrations]
+mac = ["HMAC-SHA-256", "HMAC-SHA-384"]
+
+[[rule]]
+algorithm = "PBKDF2"
+family = "KDF"
+quantum = "review"
+classical = "depends-on-parameters"
+summary = "PBKDF2 is a password-based key derivation function. Its security depends on the hash, iteration count and password entropy, not on quantum public-key attacks."
+[rule.migrations]
+key-derivation = ["Argon2id for password storage"]
+
+[[rule]]
+algorithm = "HKDF"
+family = "KDF"
+quantum = "review"
+classical = "depends-on-underlying-hash"
+summary = "HKDF is a key derivation function and is not directly broken by Shor's algorithm. Its security depends on the underlying hash and input key material."
+
+[[rule]]
+algorithm = "SSL 3.0"
+family = "Protocol"
+quantum = "classically-weak"
+classical = "broken"
+summary = "SSL 3.0 is cryptographically broken (POODLE) and must not be used."
+[rule.migrations]
+encryption = ["TLS 1.3 with a post-quantum or hybrid key-exchange group"]
+
+[[rule]]
+algorithm = "3DES"
+family = "Symmetric"
+quantum = "classically-weak"
+classical = "deprecated"
+summary = "3DES is deprecated and has a small effective classical security margin. Replace it independently of quantum migration."
+standards = ["NIST SP 800-131A Rev. 2"]
+[rule.migrations]
+encryption = ["AES-256-GCM", "ChaCha20-Poly1305"]
+
+[[rule]]
+algorithm = "DES"
+family = "Symmetric"
+quantum = "classically-weak"
+classical = "broken"
+summary = "DES has a 56-bit effective key and is broken by exhaustive search."
+[rule.migrations]
+encryption = ["AES-256-GCM", "ChaCha20-Poly1305"]
+
+[[rule]]
+algorithm = "RC4"
+family = "Symmetric"
+quantum = "classically-weak"
+classical = "broken"
+summary = "RC4 has practical statistical biases and is prohibited in modern protocols."
+[rule.migrations]
+encryption = ["AES-256-GCM", "ChaCha20-Poly1305"]
+
+[[rule]]
+algorithm = "ML-KEM"
+family = "PQC"
+quantum = "pqc"
+classical = "standardized"
+summary = "ML-KEM is the NIST-standardized module-lattice key-encapsulation mechanism. It is a key-establishment primitive, not a signature scheme."
+standards = ["NIST FIPS 203"]
+
+[[rule]]
+algorithm = "ML-DSA"
+family = "PQC"
+quantum = "pqc"
+classical = "standardized"
+summary = "ML-DSA is the NIST-standardized module-lattice digital signature algorithm."
+standards = ["NIST FIPS 204"]
+
+[[rule]]
+algorithm = "SLH-DSA"
+family = "PQC"
+quantum = "pqc"
+classical = "standardized"
+summary = "SLH-DSA is the NIST-standardized stateless hash-based digital signature algorithm."
+standards = ["NIST FIPS 205"]
+
+[[rule]]
+algorithm = "X25519MLKEM768"
+family = "Hybrid"
+quantum = "hybrid"
+classical = "secure-with-approved-curves"
+summary = "X25519MLKEM768 combines a classical elliptic-curve exchange with ML-KEM. The hybrid transition preserves classical security while adding a post-quantum component; verify deployment and protocol support."
+standards = ["NIST FIPS 203"]
+[rule.migrations]
+key-agreement = ["ML-KEM-768-only where interoperable and approved"]
+
+[[rule]]
+algorithm = "TLS 1.0"
+family = "Protocol"
+quantum = "classically-weak"
+classical = "deprecated"
+summary = "TLS 1.0 is deprecated and does not provide adequate modern transport security. Its key exchange is also quantum-vulnerable."
+standards = ["RFC 8996"]
+[rule.migrations]
+encryption = ["TLS 1.3 with a post-quantum or hybrid key-exchange group"]
+
+[[rule]]
+algorithm = "TLS 1.1"
+family = "Protocol"
+quantum = "classically-weak"
+classical = "deprecated"
+summary = "TLS 1.1 is deprecated and does not provide adequate modern transport security. Its key exchange is also quantum-vulnerable."
+standards = ["RFC 8996"]
+[rule.migrations]
+encryption = ["TLS 1.3 with a post-quantum or hybrid key-exchange group"]
+
+[[rule]]
+algorithm = "TLS 1.2"
+family = "Protocol"
+quantum = "review"
+classical = "secure-with-approved-ciphers"
+summary = "TLS 1.2 can be configured securely, but it still relies on quantum-vulnerable key exchange and authentication unless a hybrid or post-quantum scheme is negotiated."
+standards = ["RFC 5246"]
+[rule.migrations]
+encryption = ["TLS 1.3 with a post-quantum or hybrid key-exchange group"]
+
+[[rule]]
+algorithm = "TLS 1.3"
+family = "Protocol"
+quantum = "review"
+classical = "secure-with-approved-ciphers"
+summary = "TLS 1.3 is the preferred TLS version but its default key exchange and authentication remain quantum-vulnerable. The negotiated group and certificate algorithm determine post-quantum readiness."
+standards = ["RFC 8446"]
+[rule.migrations]
+encryption = ["Enable a hybrid or post-quantum key-exchange group"]
+
+[[rule]]
+algorithm = "Unknown"
+family = "Unknown"
+quantum = "unknown"
+classical = "unknown"
+summary = "The scanner detected cryptographic API usage but could not resolve the algorithm statically. No algorithm or migration recommendation is guessed."

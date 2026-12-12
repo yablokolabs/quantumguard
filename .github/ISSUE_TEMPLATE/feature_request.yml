@@ -1,0 +1,52 @@
+name: Feature request
+description: Propose a scoped improvement or detection rule
+title: "[feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        QuantumGuard prioritizes deterministic correctness and precision over feature count. Explain the evidence, false-positive risk and security reasoning of a proposed detection.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What user or security problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Include language/library/configuration examples and expected finding fields.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence and false positives
+      description: How can a finding be located and verified? What benign code could resemble it?
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Detection or parser
+        - Policy or migration
+        - Report format
+        - CLI or configuration
+        - Optional AI advisor
+        - Documentation
+        - Distribution or CI
+        - Other
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Scope check
+      options:
+        - label: This does not require executing scanned repository code.
+          required: true
+        - label: This does not require telemetry, a hosted backend or a mandatory account.
+          required: true

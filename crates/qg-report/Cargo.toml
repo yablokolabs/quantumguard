@@ -1,0 +1,16 @@
+[package]
+name = "qg-report"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+minijinja.workspace = true
+qg-core = { path = "../qg-core" }
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

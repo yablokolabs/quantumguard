@@ -1,0 +1,23 @@
+{
+  "description": "Independent expected algorithm labels for the curated MVP fixture corpus. Every listed algorithm must be detected at least once in that file; benign files must produce no findings. Security regression fixtures under fixtures/security are excluded.",
+  "files": {
+    "python/app.py": ["RSA", "EC", "X25519", "Ed25519", "AES", "SHA-256", "HMAC", "Unknown"],
+    "python/benign.py": [],
+    "javascript/app.js": ["RSA", "AES", "SHA-256", "ECDH", "ECDSA", "Ed25519"],
+    "javascript/benign.js": [],
+    "typescript/app.ts": ["RSA", "AES", "SHA-256"],
+    "go/main.go": ["RSA", "ECDSA", "Ed25519", "X25519", "AES", "SHA-256", "TLS 1.2", "ECDH", "SHA-384"],
+    "go/benign.go": [],
+    "certificates/rsa.crt": ["RSA", "SHA-256"],
+    "certificates/ec.crt": ["ECDSA", "SHA-256"],
+    "certificates/ed25519.crt": ["Ed25519"],
+    "certificates/ssh_ed25519.pub": ["Ed25519"],
+    "configs/nginx.conf": ["TLS 1.2", "TLS 1.3", "AES", "ECDH", "RSA", "SHA-256", "SHA-384"],
+    "configs/tls.yaml": ["TLS 1.3", "AES", "SHA-384"],
+    "configs/sshd_config": ["X25519", "ECDH", "Ed25519", "RSA", "AES", "HMAC", "SHA-256"],
+    "dependencies/requirements.txt": ["cryptography", "pyjwt"],
+    "dependencies/package.json": ["node-forge", "jsonwebtoken"],
+    "dependencies/go.mod": ["golang.org/x/crypto"],
+    "dependencies/Cargo.toml": ["rustls"]
+  }
+}

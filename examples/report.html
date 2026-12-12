@@ -1,0 +1,2371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+<title>QuantumGuard report — fixtures</title>
+<style>
+  :root {
+    --bg: #0b1020;
+    --panel: #121a30;
+    --panel-2: #17223d;
+    --text: #e8edf8;
+    --muted: #9aa8c4;
+    --line: #26334f;
+    --accent: #66e3c4;
+    --accent-2: #7aa7ff;
+    --critical: #ff6b6b;
+    --high: #ff9f43;
+    --medium: #ffd166;
+    --low: #8ecae6;
+    --none: #8b98b3;
+    --pqc: #66e3c4;
+    --vulnerable: #ff7b72;
+    --review: #ffd166;
+    --unknown: #b8c2d6;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body { font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1240px; margin: 0 auto; padding: 32px 20px 64px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 12px; margin-bottom: 6px; }
+  h1 { font-size: 30px; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-size: 20px; margin: 34px 0 14px; }
+  h3 { font-size: 16px; margin: 0 0 8px; }
+  .tagline { color: var(--muted); margin: 0 0 24px; }
+  .pill { display: inline-block; padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; color: var(--muted); font-size: 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .card .label { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .06em; }
+  .card .value { font-size: 28px; font-weight: 700; margin-top: 4px; }
+  .readiness { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 14px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; background: linear-gradient(120deg, rgba(102,227,196,.10), rgba(122,167,255,.06)); }
+  .readiness .score { font-size: 42px; font-weight: 800; color: var(--accent); }
+  .readiness .basis { color: var(--muted); max-width: 760px; font-size: 13px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; background: var(--panel-2); }
+  tr:last-child td { border-bottom: 0; }
+  code { background: #0a0f1c; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; word-break: break-word; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0 16px; }
+  .controls input, .controls select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 9px 11px; font: inherit; }
+  .controls input { flex: 1 1 280px; }
+  .findings { display: grid; gap: 12px; }
+  .finding { background: var(--panel); border: 1px solid var(--line); border-left: 4px solid var(--none); border-radius: 10px; padding: 15px 17px; }
+  .finding[data-priority="critical"] { border-left-color: var(--critical); }
+  .finding[data-priority="high"] { border-left-color: var(--high); }
+  .finding[data-priority="medium"] { border-left-color: var(--medium); }
+  .finding[data-priority="low"] { border-left-color: var(--low); }
+  .finding-head { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; }
+  .finding-head .alg { font-size: 17px; font-weight: 700; }
+  .badge { display: inline-block; border-radius: 999px; padding: 2px 9px; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; border: 1px solid transparent; color: #07101f; background: var(--none); }
+  .badge[data-priority="critical"] { background: var(--critical); }
+  .badge[data-priority="high"] { background: var(--high); }
+  .badge[data-priority="medium"] { background: var(--medium); }
+  .badge[data-priority="low"] { background: var(--low); }
+  .badge.quantum[data-quantum="vulnerable"] { background: var(--vulnerable); }
+  .badge.quantum[data-quantum="pqc"] { background: var(--pqc); }
+  .badge.quantum[data-quantum="hybrid"] { background: var(--accent-2); }
+  .badge.quantum[data-quantum="review"] { background: var(--review); }
+  .badge.quantum[data-quantum="classically-weak"] { background: var(--critical); }
+  .badge.quantum[data-quantum="unknown"] { background: var(--unknown); }
+  .meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+  .finding p { margin: 9px 0 0; color: #cdd7eb; font-size: 14px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .chip { border: 1px solid var(--line); background: var(--panel-2); border-radius: 7px; padding: 3px 8px; font-size: 12px; color: var(--text); }
+  details { margin-top: 10px; }
+  summary { cursor: pointer; color: var(--accent-2); font-size: 13px; }
+  .detail { margin-top: 8px; }
+  .warnings ul { margin: 8px 0 0; padding-left: 20px; color: #f3c7a8; }
+  .empty { padding: 26px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 10px; }
+  .footer { margin-top: 40px; color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+  @media print {
+    body { background: #fff; color: #111; }
+    .card, table, .finding, .readiness { background: #fff; border-color: #ccc; }
+    .controls { display: none; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>QuantumGuard</h1>
+    <span class="pill">v0.1.0</span>
+    <span class="pill">policy 2026.12.1</span>
+    <span class="pill">fixtures</span>
+  </header>
+  <p class="tagline">Cryptographic inventory and post-quantum migration assessment. Generated locally; no source code was transmitted.</p>
+
+  <section class="grid" aria-label="Summary">
+    <div class="card"><div class="label">Cryptographic assets</div><div class="value">65</div></div>
+    <div class="card"><div class="label">Quantum-vulnerable</div><div class="value" style="color: var(--vulnerable)">31</div></div>
+    <div class="card"><div class="label">Standardized PQC</div><div class="value" style="color: var(--pqc)">0</div></div>
+    <div class="card"><div class="label">Hybrid</div><div class="value" style="color: var(--accent-2)">0</div></div>
+    <div class="card"><div class="label">Review</div><div class="value" style="color: var(--review)">26</div></div>
+    <div class="card"><div class="label">Classically weak</div><div class="value" style="color: var(--critical)">0</div></div>
+    <div class="card"><div class="label">Migration candidates</div><div class="value">46</div></div>
+  </section>
+
+  <section class="readiness" aria-label="Readiness">
+    <div>
+      <div class="label muted small">Post-quantum readiness</div>
+      
+      <div class="score">0&#x2f;100</div>
+      
+    </div>
+    <div class="basis">
+      <strong>early</strong><br>
+      31 classified asymmetric assets: 31 vulnerable, 0 standardized PQC, 0 hybrid; 0 ambiguous public-key assets excluded.<br>
+      <span class="small">Formula: score = round(100 * (PQC + 0.5 * hybrid) &#x2f; (vulnerable + PQC + hybrid)); asymmetric findings only; unknown and review-only assets excluded; at least 3 classified asymmetric assets are required.</span>
+    </div>
+  </section>
+
+  <h2>Cryptographic inventory</h2>
+  
+  <table>
+    <thead><tr><th>Algorithm</th><th>Family</th><th>Count</th><th>Purpose</th><th>Assessment</th><th>Highest priority</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><strong>AES</strong></td>
+        <td>Symmetric</td>
+        <td>2</td>
+        <td>encryption</td>
+        <td><span class="badge quantum" data-quantum="review">review</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>AES-256</strong></td>
+        <td>Symmetric</td>
+        <td>6</td>
+        <td>encryption</td>
+        <td><span class="badge quantum" data-quantum="review">review</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>EC (P-256)</strong></td>
+        <td>ECC</td>
+        <td>1</td>
+        <td>key-generation</td>
+        <td><span class="badge quantum" data-quantum="vulnerable">vulnerable</span></td>
+        <td><span class="badge" data-priority="high">high</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>ECDH</strong></td>
+        <td>ECC</td>
+        <td>2</td>
+        <td>key-agreement</td>
+        <td><span class="badge quantum" data-quantum="vulnerable">vulnerable</span></td>
+        <td><span class="badge" data-priority="high">high</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>ECDH (P-256)</strong></td>
+        <td>ECC</td>
+        <td>2</td>
+        <td>key-agreement</td>
+        <td><span class="badge quantum" data-quantum="vulnerable">vulnerable</span></td>
+        <td><span class="badge" data-priority="high">high</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>ECDSA (P-256)</strong></td>
+        <td>ECC</td>
+        <td>3</td>
+        <td>signing, key-generation, authentication</td>
+        <td><span class="badge quantum" data-quantum="vulnerable">vulnerable</span></td>
+        <td><span class="badge" data-priority="high">high</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>Ed25519</strong></td>
+        <td>ECC</td>
+        <td>6</td>
+        <td>signing, key-generation, authentication</td>
+        <td><span class="badge quantum" data-quantum="vulnerable">vulnerable</span></td>
+        <td><span class="badge" data-priority="high">high</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>HMAC</strong></td>
+        <td>MAC</td>
+        <td>2</td>
+        <td>mac</td>
+        <td><span class="badge quantum" data-quantum="review">review</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>RSA</strong></td>
+        <td>RSA</td>
+        <td>6</td>
+        <td>signing, authentication</td>
+        <td><span class="badge quantum" data-quantum="vulnerable">vulnerable</span></td>
+        <td><span class="badge" data-priority="high">high</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>RSA-2048</strong></td>
+        <td>RSA</td>
+        <td>6</td>
+        <td>key-generation, authentication</td>
+        <td><span class="badge quantum" data-quantum="vulnerable">vulnerable</span></td>
+        <td><span class="badge" data-priority="high">high</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>RSA-4096</strong></td>
+        <td>RSA</td>
+        <td>1</td>
+        <td>key-transport</td>
+        <td><span class="badge quantum" data-quantum="vulnerable">vulnerable</span></td>
+        <td><span class="badge" data-priority="high">high</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>SHA-256</strong></td>
+        <td>Hash</td>
+        <td>9</td>
+        <td>hashing</td>
+        <td><span class="badge quantum" data-quantum="review">review</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>SHA-384</strong></td>
+        <td>Hash</td>
+        <td>3</td>
+        <td>hashing</td>
+        <td><span class="badge quantum" data-quantum="review">review</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>TLS 1.2</strong></td>
+        <td>Protocol</td>
+        <td>2</td>
+        <td>encryption</td>
+        <td><span class="badge quantum" data-quantum="review">review</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>TLS 1.3</strong></td>
+        <td>Protocol</td>
+        <td>2</td>
+        <td>encryption</td>
+        <td><span class="badge quantum" data-quantum="review">review</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>Unknown</strong></td>
+        <td>Unknown</td>
+        <td>2</td>
+        <td>hashing</td>
+        <td><span class="badge quantum" data-quantum="unknown">unknown</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>X25519</strong></td>
+        <td>ECC</td>
+        <td>4</td>
+        <td>key-agreement</td>
+        <td><span class="badge quantum" data-quantum="vulnerable">vulnerable</span></td>
+        <td><span class="badge" data-priority="high">high</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>cryptography</strong></td>
+        <td>Cryptographic library</td>
+        <td>1</td>
+        <td>unknown</td>
+        <td><span class="badge quantum" data-quantum="unknown">unknown</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>golang.org&#x2f;x&#x2f;crypto</strong></td>
+        <td>Cryptographic library</td>
+        <td>1</td>
+        <td>unknown</td>
+        <td><span class="badge quantum" data-quantum="unknown">unknown</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>jsonwebtoken</strong></td>
+        <td>Cryptographic library</td>
+        <td>1</td>
+        <td>unknown</td>
+        <td><span class="badge quantum" data-quantum="unknown">unknown</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>node-forge</strong></td>
+        <td>Cryptographic library</td>
+        <td>1</td>
+        <td>unknown</td>
+        <td><span class="badge quantum" data-quantum="unknown">unknown</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>pyjwt</strong></td>
+        <td>Cryptographic library</td>
+        <td>1</td>
+        <td>unknown</td>
+        <td><span class="badge quantum" data-quantum="unknown">unknown</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+      <tr>
+        <td><strong>rustls</strong></td>
+        <td>Cryptographic library</td>
+        <td>1</td>
+        <td>unknown</td>
+        <td><span class="badge quantum" data-quantum="unknown">unknown</span></td>
+        <td><span class="badge" data-priority="low">low</span></td>
+      </tr>
+    
+    </tbody>
+  </table>
+  
+
+  <h2>Findings (65)</h2>
+  <div class="controls">
+    <input id="search" type="search" placeholder="Search algorithm, path, purpose, evidence…" aria-label="Search findings">
+    <select id="priority" aria-label="Filter by priority">
+      <option value="">All priorities</option>
+      <option value="critical">Critical</option>
+      <option value="high">High</option>
+      <option value="medium">Medium</option>
+      <option value="low">Low</option>
+      <option value="none">None</option>
+    </select>
+    <select id="quantum" aria-label="Filter by quantum assessment">
+      <option value="">All assessments</option>
+      <option value="vulnerable">Vulnerable</option>
+      <option value="pqc">Post-quantum</option>
+      <option value="hybrid">Hybrid</option>
+      <option value="review">Review</option>
+      <option value="classically-weak">Classically weak</option>
+      <option value="unknown">Unknown</option>
+    </select>
+  </div>
+  <div class="findings" id="findings">
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-256 certificates&#x2f;ec.crt hashing certificate subject=&#x27;CN=quantumguard-ec.example&#x27; signature=ecdsa-with-SHA256 SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: x509. API: X.509 signature digest. Digest used by certificate signature ecdsa-with-SHA256.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>certificates&#x2f;ec.crt:1</code> · hashing · certificate · certificates</div>
+      <p>SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: x509. API: X.509 signature digest. Digest used by certificate signature ecdsa-with-SHA256.</p>
+      
+      <div class="detail"><code>certificate subject=&#x27;CN=quantumguard-ec.example&#x27; signature=ecdsa-with-SHA256</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">SHA-384</span><span class="chip">SHA-512</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> certificates.signature_hash (v1) · <span class="muted">Scanner:</span> certificates 0.1.0</div>
+          <div><span class="muted">Library/API:</span> x509 · X.509 signature digest</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>4a5e4ee23a31990a9ff0</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="ECDSA certificates&#x2f;ec.crt authentication certificate subject=&#x27;CN=quantumguard-ec.example&#x27; signature=ecdsa-with-SHA256 ECDSA signatures are broken by Shor&#x27;s algorithm. Curve choice remains a separate classical-security consideration. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: X.509 certificate. X.509 certificate subject=&#x27;CN=quantumguard-ec.example&#x27; issuer=&#x27;CN=quantumguard-ec.example&#x27; signature=ecdsa-with-SHA256 public-key-oid=1.2.840.10045.2.1. Certificate signature digest: SHA-256.">
+      <div class="finding-head">
+        <span class="alg">
+          ECDSA (P-256)
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>certificates&#x2f;ec.crt:1</code> · authentication · certificate · certificates</div>
+      <p>ECDSA signatures are broken by Shor&#x27;s algorithm. Curve choice remains a separate classical-security consideration. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: X.509 certificate. X.509 certificate subject=&#x27;CN=quantumguard-ec.example&#x27; issuer=&#x27;CN=quantumguard-ec.example&#x27; signature=ecdsa-with-SHA256 public-key-oid=1.2.840.10045.2.1. Certificate signature digest: SHA-256.</p>
+      
+      <div class="detail"><code>certificate subject=&#x27;CN=quantumguard-ec.example&#x27; signature=ecdsa-with-SHA256</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> certificates.x509 (v1) · <span class="muted">Scanner:</span> certificates 0.1.0</div>
+          <div><span class="muted">Library/API:</span> x509 · X.509 certificate</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>97cc3a86e53a72bbb0e9</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="Ed25519 certificates&#x2f;ed25519.crt authentication certificate subject=&#x27;CN=quantumguard-ed25519.example&#x27; signature=Ed25519 Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: X.509 certificate. X.509 certificate subject=&#x27;CN=quantumguard-ed25519.example&#x27; issuer=&#x27;CN=quantumguard-ed25519.example&#x27; signature=Ed25519 public-key-oid=1.3.101.112.">
+      <div class="finding-head">
+        <span class="alg">
+          Ed25519
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>certificates&#x2f;ed25519.crt:1</code> · authentication · certificate · certificates</div>
+      <p>Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: X.509 certificate. X.509 certificate subject=&#x27;CN=quantumguard-ed25519.example&#x27; issuer=&#x27;CN=quantumguard-ed25519.example&#x27; signature=Ed25519 public-key-oid=1.3.101.112.</p>
+      
+      <div class="detail"><code>certificate subject=&#x27;CN=quantumguard-ed25519.example&#x27; signature=Ed25519</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> certificates.x509 (v1) · <span class="muted">Scanner:</span> certificates 0.1.0</div>
+          <div><span class="muted">Library/API:</span> x509 · X.509 certificate</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 204, NIST FIPS 205</div>
+          <div><span class="muted">Fingerprint:</span> <code>97ca4c507cc28d61b6e3</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-256 certificates&#x2f;rsa.crt hashing certificate subject=&#x27;CN=quantumguard-rsa.example&#x27; signature=sha256WithRSAEncryption SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: x509. API: X.509 signature digest. Digest used by certificate signature sha256WithRSAEncryption.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>certificates&#x2f;rsa.crt:1</code> · hashing · certificate · certificates</div>
+      <p>SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: x509. API: X.509 signature digest. Digest used by certificate signature sha256WithRSAEncryption.</p>
+      
+      <div class="detail"><code>certificate subject=&#x27;CN=quantumguard-rsa.example&#x27; signature=sha256WithRSAEncryption</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">SHA-384</span><span class="chip">SHA-512</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> certificates.signature_hash (v1) · <span class="muted">Scanner:</span> certificates 0.1.0</div>
+          <div><span class="muted">Library/API:</span> x509 · X.509 signature digest</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>4188ff9b6a015ada5bf8</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA certificates&#x2f;rsa.crt authentication certificate subject=&#x27;CN=quantumguard-rsa.example&#x27; signature=sha256WithRSAEncryption RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: X.509 certificate. X.509 certificate subject=&#x27;CN=quantumguard-rsa.example&#x27; issuer=&#x27;CN=quantumguard-rsa.example&#x27; signature=sha256WithRSAEncryption public-key-oid=1.2.840.113549.1.1.1. Certificate signature digest: SHA-256.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA-2048
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>certificates&#x2f;rsa.crt:1</code> · authentication · certificate · certificates</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: X.509 certificate. X.509 certificate subject=&#x27;CN=quantumguard-rsa.example&#x27; issuer=&#x27;CN=quantumguard-rsa.example&#x27; signature=sha256WithRSAEncryption public-key-oid=1.2.840.113549.1.1.1. Certificate signature digest: SHA-256.</p>
+      
+      <div class="detail"><code>certificate subject=&#x27;CN=quantumguard-rsa.example&#x27; signature=sha256WithRSAEncryption</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> certificates.x509 (v1) · <span class="muted">Scanner:</span> certificates 0.1.0</div>
+          <div><span class="muted">Library/API:</span> x509 · X.509 certificate</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>e6d85d5e2101b7fdbb04</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="Ed25519 certificates&#x2f;ssh_ed25519.pub authentication SSH public key type=ssh-ed25519 Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: SSH public key.">
+      <div class="finding-head">
+        <span class="alg">
+          Ed25519
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>certificates&#x2f;ssh_ed25519.pub:1</code> · authentication · public-key · certificates</div>
+      <p>Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: x509. API: SSH public key.</p>
+      
+      <div class="detail"><code>SSH public key type=ssh-ed25519</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> certificates.ssh_public_key (v1) · <span class="muted">Scanner:</span> certificates 0.1.0</div>
+          <div><span class="muted">Library/API:</span> x509 · SSH public key</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 204, NIST FIPS 205</div>
+          <div><span class="muted">Fingerprint:</span> <code>223f35b6d85686ab6c58</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="TLS 1.2 configs&#x2f;nginx.conf encryption ssl_protocols TLSv1.2 TLSv1.3; TLS 1.2 can be configured securely, but it still relies on quantum-vulnerable key exchange and authentication unless a hybrid or post-quantum scheme is negotiated. Library: nginx. API: TLS protocol version: ssl_protocols. TLS protocol-version directive.">
+      <div class="finding-head">
+        <span class="alg">
+          TLS 1.2
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;nginx.conf:3</code> · encryption · configuration · configurations</div>
+      <p>TLS 1.2 can be configured securely, but it still relies on quantum-vulnerable key exchange and authentication unless a hybrid or post-quantum scheme is negotiated. Library: nginx. API: TLS protocol version: ssl_protocols. TLS protocol-version directive.</p>
+      
+      <div class="detail"><code>ssl_protocols TLSv1.2 TLSv1.3;</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">TLS 1.3 with a post-quantum or hybrid key-exchange group</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-ciphers</div>
+          <div><span class="muted">Rule:</span> config.tls.version (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> nginx · TLS protocol version: ssl_protocols</div>
+          <div><span class="muted">Standards:</span> RFC 5246</div>
+          <div><span class="muted">Fingerprint:</span> <code>7064c16ddf8758967587</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="TLS 1.3 configs&#x2f;nginx.conf encryption ssl_protocols TLSv1.2 TLSv1.3; TLS 1.3 is the preferred TLS version but its default key exchange and authentication remain quantum-vulnerable. The negotiated group and certificate algorithm determine post-quantum readiness. Library: nginx. API: TLS protocol version: ssl_protocols. TLS protocol-version directive.">
+      <div class="finding-head">
+        <span class="alg">
+          TLS 1.3
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;nginx.conf:3</code> · encryption · configuration · configurations</div>
+      <p>TLS 1.3 is the preferred TLS version but its default key exchange and authentication remain quantum-vulnerable. The negotiated group and certificate algorithm determine post-quantum readiness. Library: nginx. API: TLS protocol version: ssl_protocols. TLS protocol-version directive.</p>
+      
+      <div class="detail"><code>ssl_protocols TLSv1.2 TLSv1.3;</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">Enable a hybrid or post-quantum key-exchange group</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-ciphers</div>
+          <div><span class="muted">Rule:</span> config.tls.version (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> nginx · TLS protocol version: ssl_protocols</div>
+          <div><span class="muted">Standards:</span> RFC 8446</div>
+          <div><span class="muted">Fingerprint:</span> <code>c2245021926f5a628f3d</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="AES configs&#x2f;nginx.conf encryption ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256; AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.">
+      <div class="finding-head">
+        <span class="alg">
+          AES-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;nginx.conf:4</code> · encryption · configuration · configurations</div>
+      <p>AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.</p>
+      
+      <div class="detail"><code>ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256;</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.</div>
+          <div><span class="muted">Rule:</span> config.tls.cipher (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> nginx · TLS cipher suite: ssl_ciphers</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 197</div>
+          <div><span class="muted">Fingerprint:</span> <code>0130e9eee6b6c920cff5</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="ECDH configs&#x2f;nginx.conf key-agreement ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256; ECDH key agreement is broken by Shor&#x27;s algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.">
+      <div class="finding-head">
+        <span class="alg">
+          ECDH
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;nginx.conf:4</code> · key-agreement · configuration · configurations</div>
+      <p>ECDH key agreement is broken by Shor&#x27;s algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.</p>
+      
+      <div class="detail"><code>ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256;</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">X25519MLKEM768</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> config.tls.cipher (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> nginx · TLS cipher suite: ssl_ciphers</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203</div>
+          <div><span class="muted">Fingerprint:</span> <code>3bf4905cbb61a97b496a</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA configs&#x2f;nginx.conf authentication ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256; RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;nginx.conf:4</code> · authentication · configuration · configurations</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.</p>
+      
+      <div class="detail"><code>ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256;</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> config.tls.cipher (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> nginx · TLS cipher suite: ssl_ciphers</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>40435a18b607e7f60ba8</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-256 configs&#x2f;nginx.conf hashing ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256; SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;nginx.conf:4</code> · hashing · configuration · configurations</div>
+      <p>SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.</p>
+      
+      <div class="detail"><code>ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256;</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">SHA-384</span><span class="chip">SHA-512</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> config.tls.cipher (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> nginx · TLS cipher suite: ssl_ciphers</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>7fd9ff7f3aa6bafabd10</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-384 configs&#x2f;nginx.conf hashing ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256; SHA-384 provides a larger quantum security margin than SHA-256 and is generally suitable where its output size is acceptable. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-384
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;nginx.conf:4</code> · hashing · configuration · configurations</div>
+      <p>SHA-384 provides a larger quantum security margin than SHA-256 and is generally suitable where its output size is acceptable. Library: nginx. API: TLS cipher suite: ssl_ciphers. TLS cipher-suite directive.</p>
+      
+      <div class="detail"><code>ssl_ciphers ECDHE-RSA-AES256-GCM-SHA384:TLS_AES_128_GCM_SHA256;</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> config.tls.cipher (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> nginx · TLS cipher suite: ssl_ciphers</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>eecb5cf354f8d68ab931</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="ECDH configs&#x2f;sshd_config key-agreement KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256 ECDH key agreement is broken by Shor&#x27;s algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH KexAlgorithms: KexAlgorithms. SSH key-exchange directive.">
+      <div class="finding-head">
+        <span class="alg">
+          ECDH (P-256)
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;sshd_config:1</code> · key-agreement · configuration · configurations</div>
+      <p>ECDH key agreement is broken by Shor&#x27;s algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH KexAlgorithms: KexAlgorithms. SSH key-exchange directive.</p>
+      
+      <div class="detail"><code>KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">X25519MLKEM768</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> config.ssh.kex (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> openssh · SSH KexAlgorithms: KexAlgorithms</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203</div>
+          <div><span class="muted">Fingerprint:</span> <code>8cd6dd57c2c4642b51f0</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-256 configs&#x2f;sshd_config hashing KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256 SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: openssh. API: SSH KexAlgorithms: KexAlgorithms. SSH key-exchange directive.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;sshd_config:1</code> · hashing · configuration · configurations</div>
+      <p>SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: openssh. API: SSH KexAlgorithms: KexAlgorithms. SSH key-exchange directive.</p>
+      
+      <div class="detail"><code>KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">SHA-384</span><span class="chip">SHA-512</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> config.ssh.kex (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> openssh · SSH KexAlgorithms: KexAlgorithms</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>4fcb64926fafbadc66a2</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="X25519 configs&#x2f;sshd_config key-agreement KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256 X25519 key agreement is broken by Shor&#x27;s algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH KexAlgorithms: KexAlgorithms. SSH key-exchange directive.">
+      <div class="finding-head">
+        <span class="alg">
+          X25519
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;sshd_config:1</code> · key-agreement · configuration · configurations</div>
+      <p>X25519 key agreement is broken by Shor&#x27;s algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH KexAlgorithms: KexAlgorithms. SSH key-exchange directive.</p>
+      
+      <div class="detail"><code>KexAlgorithms curve25519-sha256,ecdh-sha2-nistp256</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">X25519MLKEM768</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> config.ssh.kex (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> openssh · SSH KexAlgorithms: KexAlgorithms</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203</div>
+          <div><span class="muted">Fingerprint:</span> <code>d74b23dc242f3a73b04c</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="Ed25519 configs&#x2f;sshd_config signing HostKeyAlgorithms ssh-ed25519,rsa-sha2-512 Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH HostKeyAlgorithms: HostKeyAlgorithms. SSH host-key algorithm directive.">
+      <div class="finding-head">
+        <span class="alg">
+          Ed25519
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;sshd_config:2</code> · signing · configuration · configurations</div>
+      <p>Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH HostKeyAlgorithms: HostKeyAlgorithms. SSH host-key algorithm directive.</p>
+      
+      <div class="detail"><code>HostKeyAlgorithms ssh-ed25519,rsa-sha2-512</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span><span class="chip">SLH-DSA-SHA2-128s</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> config.ssh.host_key (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> openssh · SSH HostKeyAlgorithms: HostKeyAlgorithms</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 204, NIST FIPS 205</div>
+          <div><span class="muted">Fingerprint:</span> <code>66827301da343f8901e4</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA configs&#x2f;sshd_config signing HostKeyAlgorithms ssh-ed25519,rsa-sha2-512 RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH HostKeyAlgorithms: HostKeyAlgorithms. SSH host-key algorithm directive.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;sshd_config:2</code> · signing · configuration · configurations</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: openssh. API: SSH HostKeyAlgorithms: HostKeyAlgorithms. SSH host-key algorithm directive.</p>
+      
+      <div class="detail"><code>HostKeyAlgorithms ssh-ed25519,rsa-sha2-512</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span><span class="chip">SLH-DSA-SHA2-128s</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> config.ssh.host_key (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> openssh · SSH HostKeyAlgorithms: HostKeyAlgorithms</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>47f7d73e3cfa33576153</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="AES configs&#x2f;sshd_config encryption Ciphers aes256-gcm@openssh.com AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: openssh. API: SSH Ciphers: Ciphers. SSH symmetric cipher directive.">
+      <div class="finding-head">
+        <span class="alg">
+          AES-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;sshd_config:3</code> · encryption · configuration · configurations</div>
+      <p>AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: openssh. API: SSH Ciphers: Ciphers. SSH symmetric cipher directive.</p>
+      
+      <div class="detail"><code>Ciphers aes256-gcm@openssh.com</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.</div>
+          <div><span class="muted">Rule:</span> config.ssh.cipher (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> openssh · SSH Ciphers: Ciphers</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 197</div>
+          <div><span class="muted">Fingerprint:</span> <code>e7c4c994add831cb06dc</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="HMAC configs&#x2f;sshd_config mac MACs hmac-sha2-256 HMAC security depends on its underlying hash and key length. It is not directly broken by Shor&#x27;s algorithm; classify it with the hash that it uses. Library: openssh. API: SSH MACs: MACs. SSH message-authentication directive.">
+      <div class="finding-head">
+        <span class="alg">
+          HMAC
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;sshd_config:4</code> · mac · configuration · configurations</div>
+      <p>HMAC security depends on its underlying hash and key length. It is not directly broken by Shor&#x27;s algorithm; classify it with the hash that it uses. Library: openssh. API: SSH MACs: MACs. SSH message-authentication directive.</p>
+      
+      <div class="detail"><code>MACs hmac-sha2-256</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">HMAC-SHA-256</span><span class="chip">HMAC-SHA-384</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-underlying-hash</div>
+          <div><span class="muted">Rule:</span> config.ssh.mac (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> openssh · SSH MACs: MACs</div>
+          
+          <div><span class="muted">Fingerprint:</span> <code>ec34c4c4d7028687adca</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="TLS 1.3 configs&#x2f;tls.yaml encryption min_version: &quot;1.3&quot; TLS 1.3 is the preferred TLS version but its default key exchange and authentication remain quantum-vulnerable. The negotiated group and certificate algorithm determine post-quantum readiness. Library: configuration. API: TLS protocol version: min_version. TLS protocol-version directive.">
+      <div class="finding-head">
+        <span class="alg">
+          TLS 1.3
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;tls.yaml:2</code> · encryption · configuration · configurations</div>
+      <p>TLS 1.3 is the preferred TLS version but its default key exchange and authentication remain quantum-vulnerable. The negotiated group and certificate algorithm determine post-quantum readiness. Library: configuration. API: TLS protocol version: min_version. TLS protocol-version directive.</p>
+      
+      <div class="detail"><code>min_version: &quot;1.3&quot;</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">Enable a hybrid or post-quantum key-exchange group</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-ciphers</div>
+          <div><span class="muted">Rule:</span> config.tls.version (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> configuration · TLS protocol version: min_version</div>
+          <div><span class="muted">Standards:</span> RFC 8446</div>
+          <div><span class="muted">Fingerprint:</span> <code>55b93026baeab3029f65</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="AES configs&#x2f;tls.yaml encryption - TLS_AES_256_GCM_SHA384 AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: configuration. API: TLS cipher suite: cipher_suites. TLS cipher-suite directive.">
+      <div class="finding-head">
+        <span class="alg">
+          AES-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;tls.yaml:4</code> · encryption · configuration · configurations</div>
+      <p>AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: configuration. API: TLS cipher suite: cipher_suites. TLS cipher-suite directive.</p>
+      
+      <div class="detail"><code>- TLS_AES_256_GCM_SHA384</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.</div>
+          <div><span class="muted">Rule:</span> config.tls.cipher (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> configuration · TLS cipher suite: cipher_suites</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 197</div>
+          <div><span class="muted">Fingerprint:</span> <code>96d4c68d774ffd3b2304</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-384 configs&#x2f;tls.yaml hashing - TLS_AES_256_GCM_SHA384 SHA-384 provides a larger quantum security margin than SHA-256 and is generally suitable where its output size is acceptable. Library: configuration. API: TLS cipher suite: cipher_suites. TLS cipher-suite directive.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-384
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>configs&#x2f;tls.yaml:4</code> · hashing · configuration · configurations</div>
+      <p>SHA-384 provides a larger quantum security margin than SHA-256 and is generally suitable where its output size is acceptable. Library: configuration. API: TLS cipher suite: cipher_suites. TLS cipher-suite directive.</p>
+      
+      <div class="detail"><code>- TLS_AES_256_GCM_SHA384</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> config.tls.cipher (v1) · <span class="muted">Scanner:</span> configurations 0.1.0</div>
+          <div><span class="muted">Library/API:</span> configuration · TLS cipher suite: cipher_suites</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>58de866be812928aaadd</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="unknown" data-search="rustls dependencies&#x2f;Cargo.toml unknown rustls = &quot;0.23&quot; Cryptographic library &#x27;rustls&#x27; is declared in cargo.toml; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.">
+      <div class="finding-head">
+        <span class="alg">
+          rustls
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="unknown">unknown</span>
+        <span class="meta">low confidence</span>
+      </div>
+      <div class="meta"><code>dependencies&#x2f;Cargo.toml:7</code> · unknown · dependency · dependencies</div>
+      <p>Cryptographic library &#x27;rustls&#x27; is declared in cargo.toml; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.</p>
+      
+      <div class="detail"><code>rustls = &quot;0.23&quot;</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> unknown: dependency presence does not prove that a specific algorithm is used</div>
+          <div><span class="muted">Rule:</span> dependencies.rust (v1) · <span class="muted">Scanner:</span> dependencies 0.1.0</div>
+          <div><span class="muted">Library/API:</span> rustls</div>
+          
+          <div><span class="muted">Fingerprint:</span> <code>20e96360fe45521b1f41</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="unknown" data-search="golang.org&#x2f;x&#x2f;crypto dependencies&#x2f;go.mod unknown require golang.org&#x2f;x&#x2f;crypto v0.20.0 Cryptographic library &#x27;golang.org&#x2f;x&#x2f;crypto&#x27; is declared in go.mod; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.">
+      <div class="finding-head">
+        <span class="alg">
+          golang.org&#x2f;x&#x2f;crypto
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="unknown">unknown</span>
+        <span class="meta">low confidence</span>
+      </div>
+      <div class="meta"><code>dependencies&#x2f;go.mod:5</code> · unknown · dependency · dependencies</div>
+      <p>Cryptographic library &#x27;golang.org&#x2f;x&#x2f;crypto&#x27; is declared in go.mod; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.</p>
+      
+      <div class="detail"><code>require golang.org&#x2f;x&#x2f;crypto v0.20.0</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> unknown: dependency presence does not prove that a specific algorithm is used</div>
+          <div><span class="muted">Rule:</span> dependencies.go (v1) · <span class="muted">Scanner:</span> dependencies 0.1.0</div>
+          <div><span class="muted">Library/API:</span> golang.org&#x2f;x&#x2f;crypto</div>
+          
+          <div><span class="muted">Fingerprint:</span> <code>34191c0a563a199d6da4</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="unknown" data-search="node-forge dependencies&#x2f;package.json unknown &quot;node-forge&quot;: &quot;^1.3.1&quot;, Cryptographic library &#x27;node-forge&#x27; is declared in package.json; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.">
+      <div class="finding-head">
+        <span class="alg">
+          node-forge
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="unknown">unknown</span>
+        <span class="meta">low confidence</span>
+      </div>
+      <div class="meta"><code>dependencies&#x2f;package.json:5</code> · unknown · dependency · dependencies</div>
+      <p>Cryptographic library &#x27;node-forge&#x27; is declared in package.json; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.</p>
+      
+      <div class="detail"><code>&quot;node-forge&quot;: &quot;^1.3.1&quot;,</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> unknown: dependency presence does not prove that a specific algorithm is used</div>
+          <div><span class="muted">Rule:</span> dependencies.npm (v1) · <span class="muted">Scanner:</span> dependencies 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node-forge</div>
+          
+          <div><span class="muted">Fingerprint:</span> <code>b1c0b01c4849fc66f4ed</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="unknown" data-search="jsonwebtoken dependencies&#x2f;package.json unknown &quot;jsonwebtoken&quot;: &quot;^9.0.2&quot; Cryptographic library &#x27;jsonwebtoken&#x27; is declared in package.json; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.">
+      <div class="finding-head">
+        <span class="alg">
+          jsonwebtoken
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="unknown">unknown</span>
+        <span class="meta">low confidence</span>
+      </div>
+      <div class="meta"><code>dependencies&#x2f;package.json:9</code> · unknown · dependency · dependencies</div>
+      <p>Cryptographic library &#x27;jsonwebtoken&#x27; is declared in package.json; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.</p>
+      
+      <div class="detail"><code>&quot;jsonwebtoken&quot;: &quot;^9.0.2&quot;</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> unknown: dependency presence does not prove that a specific algorithm is used</div>
+          <div><span class="muted">Rule:</span> dependencies.npm (v1) · <span class="muted">Scanner:</span> dependencies 0.1.0</div>
+          <div><span class="muted">Library/API:</span> jsonwebtoken</div>
+          
+          <div><span class="muted">Fingerprint:</span> <code>f32fe0d339261a1bc1dc</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="unknown" data-search="cryptography dependencies&#x2f;requirements.txt unknown cryptography==42.0 Cryptographic library &#x27;cryptography&#x27; is declared in requirements.txt; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.">
+      <div class="finding-head">
+        <span class="alg">
+          cryptography
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="unknown">unknown</span>
+        <span class="meta">low confidence</span>
+      </div>
+      <div class="meta"><code>dependencies&#x2f;requirements.txt:1</code> · unknown · dependency · dependencies</div>
+      <p>Cryptographic library &#x27;cryptography&#x27; is declared in requirements.txt; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.</p>
+      
+      <div class="detail"><code>cryptography==42.0</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> unknown: dependency presence does not prove that a specific algorithm is used</div>
+          <div><span class="muted">Rule:</span> dependencies.python (v1) · <span class="muted">Scanner:</span> dependencies 0.1.0</div>
+          <div><span class="muted">Library/API:</span> cryptography</div>
+          
+          <div><span class="muted">Fingerprint:</span> <code>3a9b425482ca03d24a8b</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="unknown" data-search="pyjwt dependencies&#x2f;requirements.txt unknown pyjwt&gt;=2.8 Cryptographic library &#x27;pyjwt&#x27; is declared in requirements.txt; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.">
+      <div class="finding-head">
+        <span class="alg">
+          pyjwt
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="unknown">unknown</span>
+        <span class="meta">low confidence</span>
+      </div>
+      <div class="meta"><code>dependencies&#x2f;requirements.txt:2</code> · unknown · dependency · dependencies</div>
+      <p>Cryptographic library &#x27;pyjwt&#x27; is declared in requirements.txt; presence does not prove that any specific algorithm is used. Dependency presence is evidence of a possible cryptographic capability, not proof of algorithm use. No algorithm was inferred and no migration was recommended.</p>
+      
+      <div class="detail"><code>pyjwt&gt;=2.8</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> unknown: dependency presence does not prove that a specific algorithm is used</div>
+          <div><span class="muted">Rule:</span> dependencies.python (v1) · <span class="muted">Scanner:</span> dependencies 0.1.0</div>
+          <div><span class="muted">Library/API:</span> pyjwt</div>
+          
+          <div><span class="muted">Fingerprint:</span> <code>203e7fa2a70c3a0c9516</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA go&#x2f;main.go key-generation rsa.GenerateKey(nil, 2048) RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;rsa. API: rsa.GenerateKey.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA-2048
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:17</code> · key-generation · source · go</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;rsa. API: rsa.GenerateKey.</p>
+      
+      <div class="detail"><code>rsa.GenerateKey(nil, 2048)</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> go.rsa (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> crypto&#x2f;rsa · rsa.GenerateKey</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>0547840913047474b3f9</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="ECDSA go&#x2f;main.go key-generation ecdsa.GenerateKey(elliptic.P256(), nil) ECDSA signatures are broken by Shor&#x27;s algorithm. Curve choice remains a separate classical-security consideration. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;ecdsa. API: ecdsa.GenerateKey.">
+      <div class="finding-head">
+        <span class="alg">
+          ECDSA (P-256)
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:18</code> · key-generation · source · go</div>
+      <p>ECDSA signatures are broken by Shor&#x27;s algorithm. Curve choice remains a separate classical-security consideration. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;ecdsa. API: ecdsa.GenerateKey.</p>
+      
+      <div class="detail"><code>ecdsa.GenerateKey(elliptic.P256(), nil)</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> go.ecdsa (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> crypto&#x2f;ecdsa · ecdsa.GenerateKey</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>20c53ae89c976227f91f</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="Ed25519 go&#x2f;main.go key-generation ed25519.GenerateKey(nil) Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;ed25519. API: ed25519.GenerateKey.">
+      <div class="finding-head">
+        <span class="alg">
+          Ed25519
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:19</code> · key-generation · source · go</div>
+      <p>Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;ed25519. API: ed25519.GenerateKey.</p>
+      
+      <div class="detail"><code>ed25519.GenerateKey(nil)</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> go.ed25519 (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> crypto&#x2f;ed25519 · ed25519.GenerateKey</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 204, NIST FIPS 205</div>
+          <div><span class="muted">Fingerprint:</span> <code>5fe4949a9203bd81cfa4</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="X25519 go&#x2f;main.go key-agreement ecdh.X25519() X25519 key agreement is broken by Shor&#x27;s algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;ecdh. API: ecdh.X25519.">
+      <div class="finding-head">
+        <span class="alg">
+          X25519 (X25519)
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:20</code> · key-agreement · source · go</div>
+      <p>X25519 key agreement is broken by Shor&#x27;s algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;ecdh. API: ecdh.X25519.</p>
+      
+      <div class="detail"><code>ecdh.X25519()</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">X25519MLKEM768</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> go.ecdh (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> crypto&#x2f;ecdh · ecdh.X25519</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203</div>
+          <div><span class="muted">Fingerprint:</span> <code>753c4cd8c4d4c6363b8a</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="X25519 go&#x2f;main.go key-agreement curve25519.X25519(nil, nil) X25519 key agreement is broken by Shor&#x27;s algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: golang.org&#x2f;x&#x2f;crypto&#x2f;curve25519. API: curve25519.X25519.">
+      <div class="finding-head">
+        <span class="alg">
+          X25519
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:21</code> · key-agreement · source · go</div>
+      <p>X25519 key agreement is broken by Shor&#x27;s algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: golang.org&#x2f;x&#x2f;crypto&#x2f;curve25519. API: curve25519.X25519.</p>
+      
+      <div class="detail"><code>curve25519.X25519(nil, nil)</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">X25519MLKEM768</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> go.curve25519 (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> golang.org&#x2f;x&#x2f;crypto&#x2f;curve25519 · curve25519.X25519</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203</div>
+          <div><span class="muted">Fingerprint:</span> <code>3e7d6da14f3a7747d9e3</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="AES go&#x2f;main.go encryption aes.NewCipher(nil) AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: crypto&#x2f;aes. API: aes.NewCipher.">
+      <div class="finding-head">
+        <span class="alg">
+          AES
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:22</code> · encryption · source · go</div>
+      <p>AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: crypto&#x2f;aes. API: aes.NewCipher.</p>
+      
+      <div class="detail"><code>aes.NewCipher(nil)</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> AES key length was not statically resolved; review the actual key length and data lifetime.</div>
+          <div><span class="muted">Rule:</span> go.aes (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> crypto&#x2f;aes · aes.NewCipher</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 197</div>
+          <div><span class="muted">Fingerprint:</span> <code>d09825afca755aedb106</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-256 go&#x2f;main.go hashing sha256.New() SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: crypto&#x2f;sha256. API: sha256.New.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:23</code> · hashing · source · go</div>
+      <p>SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: crypto&#x2f;sha256. API: sha256.New.</p>
+      
+      <div class="detail"><code>sha256.New()</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">SHA-384</span><span class="chip">SHA-512</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> go.sha256 (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> crypto&#x2f;sha256 · sha256.New</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>acdfe510b7de9c4758cf</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="TLS 1.2 go&#x2f;main.go encryption MinVersion: tls.VersionTLS12, TLS 1.2 can be configured securely, but it still relies on quantum-vulnerable key exchange and authentication unless a hybrid or post-quantum scheme is negotiated. Library: crypto&#x2f;tls. API: VersionTLS12.">
+      <div class="finding-head">
+        <span class="alg">
+          TLS 1.2
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:25</code> · encryption · configuration · go</div>
+      <p>TLS 1.2 can be configured securely, but it still relies on quantum-vulnerable key exchange and authentication unless a hybrid or post-quantum scheme is negotiated. Library: crypto&#x2f;tls. API: VersionTLS12.</p>
+      
+      <div class="detail"><code>MinVersion: tls.VersionTLS12,</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">TLS 1.3 with a post-quantum or hybrid key-exchange group</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-ciphers</div>
+          <div><span class="muted">Rule:</span> go.tls.version (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> crypto&#x2f;tls · VersionTLS12</div>
+          <div><span class="muted">Standards:</span> RFC 5246</div>
+          <div><span class="muted">Fingerprint:</span> <code>d0e940ec73e9459c1dc2</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="AES go&#x2f;main.go encryption CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384}, AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: crypto&#x2f;tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.">
+      <div class="finding-head">
+        <span class="alg">
+          AES-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:26</code> · encryption · configuration · go</div>
+      <p>AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: crypto&#x2f;tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.</p>
+      
+      <div class="detail"><code>CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384},</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.</div>
+          <div><span class="muted">Rule:</span> go.tls.cipher (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> crypto&#x2f;tls · TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 197</div>
+          <div><span class="muted">Fingerprint:</span> <code>acebb33425c82f611aae</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="ECDH go&#x2f;main.go key-agreement CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384}, ECDH key agreement is broken by Shor&#x27;s algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.">
+      <div class="finding-head">
+        <span class="alg">
+          ECDH
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:26</code> · key-agreement · configuration · go</div>
+      <p>ECDH key agreement is broken by Shor&#x27;s algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.</p>
+      
+      <div class="detail"><code>CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384},</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">X25519MLKEM768</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> go.tls.cipher (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> crypto&#x2f;tls · TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203</div>
+          <div><span class="muted">Fingerprint:</span> <code>a8eec2004a294401bd0b</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA go&#x2f;main.go authentication CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384}, RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:26</code> · authentication · configuration · go</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: crypto&#x2f;tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.</p>
+      
+      <div class="detail"><code>CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384},</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> go.tls.cipher (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> crypto&#x2f;tls · TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>a49b0d634df29f97a20d</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-384 go&#x2f;main.go hashing CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384}, SHA-384 provides a larger quantum security margin than SHA-256 and is generally suitable where its output size is acceptable. Library: crypto&#x2f;tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-384
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>go&#x2f;main.go:26</code> · hashing · configuration · go</div>
+      <p>SHA-384 provides a larger quantum security margin than SHA-256 and is generally suitable where its output size is acceptable. Library: crypto&#x2f;tls. API: TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384.</p>
+      
+      <div class="detail"><code>CipherSuites: []uint16{tls.TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384},</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> go.tls.cipher (v1) · <span class="muted">Scanner:</span> go 0.1.0</div>
+          <div><span class="muted">Library/API:</span> crypto&#x2f;tls · TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>f5d2a26252af0eb9358d</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA javascript&#x2f;app.js signing crypto.createSign(&#x27;RSA-SHA256&#x27;); RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.createSign.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>javascript&#x2f;app.js:6</code> · signing · source · javascript</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.createSign.</p>
+      
+      <div class="detail"><code>crypto.createSign(&#x27;RSA-SHA256&#x27;);</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span><span class="chip">SLH-DSA-SHA2-128s</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> javascript.crypto.sign (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node:crypto · crypto.createSign</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>44e589ebd8d1e1ca4a5e</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA javascript&#x2f;app.js key-generation crypto.generateKeyPairSync(&#x27;rsa&#x27;, { modulusLength: 2048 }); RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.generateKeyPairSync.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA-2048
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>javascript&#x2f;app.js:7</code> · key-generation · source · javascript</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.generateKeyPairSync.</p>
+      
+      <div class="detail"><code>crypto.generateKeyPairSync(&#x27;rsa&#x27;, { modulusLength: 2048 });</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> javascript.crypto.generate_key (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node:crypto · crypto.generateKeyPairSync</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>82493bdbd56e27a18e75</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="AES javascript&#x2f;app.js encryption crypto.createCipheriv(&#x27;aes-256-gcm&#x27;, key, iv); AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: node:crypto. API: crypto.createCipheriv.">
+      <div class="finding-head">
+        <span class="alg">
+          AES-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>javascript&#x2f;app.js:8</code> · encryption · source · javascript</div>
+      <p>AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: node:crypto. API: crypto.createCipheriv.</p>
+      
+      <div class="detail"><code>crypto.createCipheriv(&#x27;aes-256-gcm&#x27;, key, iv);</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.</div>
+          <div><span class="muted">Rule:</span> javascript.crypto.cipher (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node:crypto · crypto.createCipheriv</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 197</div>
+          <div><span class="muted">Fingerprint:</span> <code>480dd81aec2a56d47554</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-256 javascript&#x2f;app.js hashing crypto.createHash(&#x27;sha256&#x27;); SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: node:crypto. API: crypto.createHash.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>javascript&#x2f;app.js:9</code> · hashing · source · javascript</div>
+      <p>SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: node:crypto. API: crypto.createHash.</p>
+      
+      <div class="detail"><code>crypto.createHash(&#x27;sha256&#x27;);</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">SHA-384</span><span class="chip">SHA-512</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> javascript.crypto.create_hash (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node:crypto · crypto.createHash</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>8ce783cbfbcb6b60cd77</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="ECDH javascript&#x2f;app.js key-agreement crypto.createECDH(&#x27;prime256v1&#x27;); ECDH key agreement is broken by Shor&#x27;s algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.createECDH.">
+      <div class="finding-head">
+        <span class="alg">
+          ECDH (P-256)
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>javascript&#x2f;app.js:10</code> · key-agreement · source · javascript</div>
+      <p>ECDH key agreement is broken by Shor&#x27;s algorithm. A post-quantum KEM or a hybrid KEM construction is required. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.createECDH.</p>
+      
+      <div class="detail"><code>crypto.createECDH(&#x27;prime256v1&#x27;);</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">X25519MLKEM768</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> javascript.crypto.ecdh (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node:crypto · crypto.createECDH</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203</div>
+          <div><span class="muted">Fingerprint:</span> <code>ac151227d00cabd9948a</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="ECDSA javascript&#x2f;app.js signing crypto.subtle.generateKey({ name: &#x27;ECDSA&#x27;, namedCurve: &#x27;P-256&#x27; }, true, [&#x27;sign&#x27;]); ECDSA signatures are broken by Shor&#x27;s algorithm. Curve choice remains a separate classical-security consideration. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.subtle.generateKey. Web Crypto operation: generatekey.">
+      <div class="finding-head">
+        <span class="alg">
+          ECDSA (P-256)
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>javascript&#x2f;app.js:11</code> · signing · source · javascript</div>
+      <p>ECDSA signatures are broken by Shor&#x27;s algorithm. Curve choice remains a separate classical-security consideration. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.subtle.generateKey. Web Crypto operation: generatekey.</p>
+      
+      <div class="detail"><code>crypto.subtle.generateKey({ name: &#x27;ECDSA&#x27;, namedCurve: &#x27;P-256&#x27; }, true, [&#x27;sign&#x27;]);</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span><span class="chip">SLH-DSA-SHA2-128s</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> javascript.webcrypto (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node:crypto · crypto.subtle.generateKey</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>f5a5cc7497324bfdbb55</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA javascript&#x2f;app.js key-generation forge.pki.rsa.generateKeyPair({ bits: 2048 }); RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node-forge. API: forge.pki.rsa.generateKeyPair.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA-2048
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>javascript&#x2f;app.js:12</code> · key-generation · source · javascript</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node-forge. API: forge.pki.rsa.generateKeyPair.</p>
+      
+      <div class="detail"><code>forge.pki.rsa.generateKeyPair({ bits: 2048 });</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> javascript.node_forge.rsa (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node-forge · forge.pki.rsa.generateKeyPair</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>3de56eb8dbee970000c3</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="Ed25519 javascript&#x2f;app.js signing nacl.sign.keyPair(); Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: tweetnacl. API: nacl.sign.keyPair.">
+      <div class="finding-head">
+        <span class="alg">
+          Ed25519
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>javascript&#x2f;app.js:13</code> · signing · source · javascript</div>
+      <p>Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: tweetnacl. API: nacl.sign.keyPair.</p>
+      
+      <div class="detail"><code>nacl.sign.keyPair();</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span><span class="chip">SLH-DSA-SHA2-128s</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> javascript.tweetnacl (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> tweetnacl · nacl.sign.keyPair</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 204, NIST FIPS 205</div>
+          <div><span class="muted">Fingerprint:</span> <code>a228500616184a993332</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-256 javascript&#x2f;app.js hashing const digest = sha256(new Uint8Array()); SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: @noble. API: sha256.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>javascript&#x2f;app.js:14</code> · hashing · source · javascript</div>
+      <p>SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: @noble. API: sha256.</p>
+      
+      <div class="detail"><code>const digest = sha256(new Uint8Array());</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">SHA-384</span><span class="chip">SHA-512</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> javascript.noble (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> @noble · sha256</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>2121b89d0740e0245947</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA python&#x2f;app.py key-generation rsa_key = rsa.generate_private_key(public_exponent=65537, key_size=2048) RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: rsa.generate_private_key.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA-2048
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>python&#x2f;app.py:8</code> · key-generation · source · python</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: rsa.generate_private_key.</p>
+      
+      <div class="detail"><code>rsa_key = rsa.generate_private_key(public_exponent=65537, key_size=2048)</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> python.rsa.keygen (v1) · <span class="muted">Scanner:</span> python 0.1.0</div>
+          <div><span class="muted">Library/API:</span> cryptography · rsa.generate_private_key</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>2bf88bee32430b6bf28d</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="EC python&#x2f;app.py key-generation ec_key = ec.generate_private_key(ec.SECP256R1()) Elliptic-curve keys are broken by Shor&#x27;s algorithm. The repository does not determine whether these keys are used for signatures or key agreement. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: ec.generate_private_key. EC key generation does not determine whether the key is used for signatures or key agreement; the purpose is unresolved.">
+      <div class="finding-head">
+        <span class="alg">
+          EC (P-256)
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>python&#x2f;app.py:9</code> · key-generation · source · python</div>
+      <p>Elliptic-curve keys are broken by Shor&#x27;s algorithm. The repository does not determine whether these keys are used for signatures or key agreement. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: ec.generate_private_key. EC key generation does not determine whether the key is used for signatures or key agreement; the purpose is unresolved.</p>
+      
+      <div class="detail"><code>ec_key = ec.generate_private_key(ec.SECP256R1())</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-curve</div>
+          <div><span class="muted">Rule:</span> python.ec.keygen (v1) · <span class="muted">Scanner:</span> python 0.1.0</div>
+          <div><span class="muted">Library/API:</span> cryptography · ec.generate_private_key</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>f52dbd41b12267012517</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="X25519 python&#x2f;app.py key-agreement x_key = x25519.X25519PrivateKey.generate() X25519 key agreement is broken by Shor&#x27;s algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: x25519.X25519PrivateKey.generate.">
+      <div class="finding-head">
+        <span class="alg">
+          X25519
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>python&#x2f;app.py:10</code> · key-agreement · source · python</div>
+      <p>X25519 key agreement is broken by Shor&#x27;s algorithm. ML-KEM, preferably in a hybrid construction during migration, is the purpose-compatible direction. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: x25519.X25519PrivateKey.generate.</p>
+      
+      <div class="detail"><code>x_key = x25519.X25519PrivateKey.generate()</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">X25519MLKEM768</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> python.x25519 (v1) · <span class="muted">Scanner:</span> python 0.1.0</div>
+          <div><span class="muted">Library/API:</span> cryptography · x25519.X25519PrivateKey.generate</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203</div>
+          <div><span class="muted">Fingerprint:</span> <code>681099d9d2b962426da1</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="Ed25519 python&#x2f;app.py signing ed_key = ed25519.Ed25519PrivateKey.generate() Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: ed25519.Ed25519PrivateKey.generate.">
+      <div class="finding-head">
+        <span class="alg">
+          Ed25519
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>python&#x2f;app.py:11</code> · signing · source · python</div>
+      <p>Ed25519 signatures are broken by Shor&#x27;s algorithm. ML-DSA or SLH-DSA are purpose-compatible replacements. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: cryptography. API: ed25519.Ed25519PrivateKey.generate.</p>
+      
+      <div class="detail"><code>ed_key = ed25519.Ed25519PrivateKey.generate()</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span><span class="chip">SLH-DSA-SHA2-128s</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> secure-with-approved-curves</div>
+          <div><span class="muted">Rule:</span> python.ed25519 (v1) · <span class="muted">Scanner:</span> python 0.1.0</div>
+          <div><span class="muted">Library/API:</span> cryptography · ed25519.Ed25519PrivateKey.generate</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 204, NIST FIPS 205</div>
+          <div><span class="muted">Fingerprint:</span> <code>480846c1e78e8e6a237c</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="AES python&#x2f;app.py encryption cipher = AESGCM(key) AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: cryptography. API: AESGCM.">
+      <div class="finding-head">
+        <span class="alg">
+          AES
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>python&#x2f;app.py:12</code> · encryption · source · python</div>
+      <p>AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: cryptography. API: AESGCM.</p>
+      
+      <div class="detail"><code>cipher = AESGCM(key)</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> AES key length was not statically resolved; review the actual key length and data lifetime.</div>
+          <div><span class="muted">Rule:</span> python.aes (v1) · <span class="muted">Scanner:</span> python 0.1.0</div>
+          <div><span class="muted">Library/API:</span> cryptography · AESGCM</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 197</div>
+          <div><span class="muted">Fingerprint:</span> <code>44fa892aa53cece99eec</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-256 python&#x2f;app.py hashing digest = hashlib.sha256(b&quot;payload&quot;).digest() SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: hashlib. API: hashlib.sha256.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>python&#x2f;app.py:13</code> · hashing · source · python</div>
+      <p>SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: hashlib. API: hashlib.sha256.</p>
+      
+      <div class="detail"><code>digest = hashlib.sha256(b&quot;payload&quot;).digest()</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">SHA-384</span><span class="chip">SHA-512</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> python.hash (v1) · <span class="muted">Scanner:</span> python 0.1.0</div>
+          <div><span class="muted">Library/API:</span> hashlib · hashlib.sha256</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>246ae867ccfdef097a04</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="unknown" data-search="Unknown python&#x2f;app.py hashing dynamic = hashlib.new(dynamic_algorithm_name) The scanner detected cryptographic API usage but could not resolve the algorithm statically. No algorithm or migration recommendation is guessed. Library: hashlib. API: hashlib.new. Dynamic hash algorithm argument was not statically resolvable.">
+      <div class="finding-head">
+        <span class="alg">
+          Unknown
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="unknown">unknown</span>
+        <span class="meta">low confidence</span>
+      </div>
+      <div class="meta"><code>python&#x2f;app.py:14</code> · hashing · source · python</div>
+      <p>The scanner detected cryptographic API usage but could not resolve the algorithm statically. No algorithm or migration recommendation is guessed. Library: hashlib. API: hashlib.new. Dynamic hash algorithm argument was not statically resolvable.</p>
+      
+      <div class="detail"><code>dynamic = hashlib.new(dynamic_algorithm_name)</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> unknown</div>
+          <div><span class="muted">Rule:</span> python.hashlib.dynamic (v1) · <span class="muted">Scanner:</span> python 0.1.0</div>
+          <div><span class="muted">Library/API:</span> hashlib · hashlib.new</div>
+          
+          <div><span class="muted">Fingerprint:</span> <code>c8f5904d34aad5b73f85</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="HMAC python&#x2f;app.py mac mac = hmac.new(b&quot;key&quot;, b&quot;payload&quot;, hashlib.sha256) HMAC security depends on its underlying hash and key length. It is not directly broken by Shor&#x27;s algorithm; classify it with the hash that it uses. Library: hmac. API: hmac.new. HMAC hash argument: key.">
+      <div class="finding-head">
+        <span class="alg">
+          HMAC
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>python&#x2f;app.py:15</code> · mac · source · python</div>
+      <p>HMAC security depends on its underlying hash and key length. It is not directly broken by Shor&#x27;s algorithm; classify it with the hash that it uses. Library: hmac. API: hmac.new. HMAC hash argument: key.</p>
+      
+      <div class="detail"><code>mac = hmac.new(b&quot;key&quot;, b&quot;payload&quot;, hashlib.sha256)</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">HMAC-SHA-256</span><span class="chip">HMAC-SHA-384</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-underlying-hash</div>
+          <div><span class="muted">Rule:</span> python.hmac (v1) · <span class="muted">Scanner:</span> python 0.1.0</div>
+          <div><span class="muted">Library/API:</span> hmac · hmac.new</div>
+          
+          <div><span class="muted">Fingerprint:</span> <code>c4e24da2381d6f8ad48a</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="medium" data-quantum="vulnerable" data-search="RSA python&#x2f;app.py signing token = [REDACTED]&quot;sub&quot;: &quot;fixture&quot;}, signing_key, algorithm=&quot;RS256&quot;) RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: pyjwt. API: jwt.encode.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA
+        </span>
+        <span class="badge" data-priority="medium">medium</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">medium confidence</span>
+      </div>
+      <div class="meta"><code>python&#x2f;app.py:16</code> · signing · source · python</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: pyjwt. API: jwt.encode.</p>
+      
+      <div class="detail"><code>token = [REDACTED]&quot;sub&quot;: &quot;fixture&quot;}, signing_key, algorithm=&quot;RS256&quot;)</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span><span class="chip">SLH-DSA-SHA2-128s</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> python.jwt.algorithm (v1) · <span class="muted">Scanner:</span> python 0.1.0</div>
+          <div><span class="muted">Library/API:</span> pyjwt · jwt.encode</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>6abcb8601cb254f5f332</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="unknown" data-search="Unknown security&#x2f;html_injection.py hashing result = hashlib.new(&quot;&lt;script&gt;alert(1)&lt;&#x2f;script&gt;&quot;) The scanner detected cryptographic API usage but could not resolve the algorithm statically. No algorithm or migration recommendation is guessed. Library: hashlib. API: hashlib.new. Dynamic hash algorithm argument was not resolved: &lt;script&gt;alert(1)&lt;&#x2f;script&gt;">
+      <div class="finding-head">
+        <span class="alg">
+          Unknown
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="unknown">unknown</span>
+        <span class="meta">low confidence</span>
+      </div>
+      <div class="meta"><code>security&#x2f;html_injection.py:3</code> · hashing · source · python</div>
+      <p>The scanner detected cryptographic API usage but could not resolve the algorithm statically. No algorithm or migration recommendation is guessed. Library: hashlib. API: hashlib.new. Dynamic hash algorithm argument was not resolved: &lt;script&gt;alert(1)&lt;&#x2f;script&gt;</p>
+      
+      <div class="detail"><code>result = hashlib.new(&quot;&lt;script&gt;alert(1)&lt;&#x2f;script&gt;&quot;)</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> unknown</div>
+          <div><span class="muted">Rule:</span> python.hashlib.dynamic (v1) · <span class="muted">Scanner:</span> python 0.1.0</div>
+          <div><span class="muted">Library/API:</span> hashlib · hashlib.new</div>
+          
+          <div><span class="muted">Fingerprint:</span> <code>8b87857ad81bd0073596</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA typescript&#x2f;app.ts signing createSign(&#x27;RSA-SHA256&#x27;); RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: createSign.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>typescript&#x2f;app.ts:3</code> · signing · source · javascript</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: createSign.</p>
+      
+      <div class="detail"><code>createSign(&#x27;RSA-SHA256&#x27;);</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-DSA-65</span><span class="chip">SLH-DSA-SHA2-128s</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> javascript.crypto.sign (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node:crypto · createSign</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>85673cf14228de642383</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA typescript&#x2f;app.ts key-generation generateKeyPairSync(&#x27;rsa&#x27;, { modulusLength: 2048 } as any); RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: generateKeyPairSync.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA-2048
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>typescript&#x2f;app.ts:4</code> · key-generation · source · javascript</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. The repository does not establish whether the key is used for signatures or key establishment; candidates therefore include both families. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: generateKeyPairSync.</p>
+      
+      <div class="detail"><code>generateKeyPairSync(&#x27;rsa&#x27;, { modulusLength: 2048 } as any);</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">ML-DSA-65</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> javascript.crypto.generate_key (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node:crypto · generateKeyPairSync</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>0e12345d7bef87bddd2f</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="AES typescript&#x2f;app.ts encryption createCipheriv(&#x27;aes-256-gcm&#x27;, key, iv); AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: node:crypto. API: createCipheriv.">
+      <div class="finding-head">
+        <span class="alg">
+          AES-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>typescript&#x2f;app.ts:5</code> · encryption · source · javascript</div>
+      <p>AES is not broken by Shor&#x27;s algorithm. Grover&#x27;s algorithm reduces the effective security margin of symmetric keys, so key size and data lifetime determine whether review is required. Library: node:crypto. API: createCipheriv.</p>
+      
+      <div class="detail"><code>createCipheriv(&#x27;aes-256-gcm&#x27;, key, iv);</code></div>
+      
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> AES-256 retains a comfortable symmetric margin against known quantum speedups and is generally suitable.</div>
+          <div><span class="muted">Rule:</span> javascript.crypto.cipher (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node:crypto · createCipheriv</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 197</div>
+          <div><span class="muted">Fingerprint:</span> <code>98a35a6a7c8b051c9789</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="low" data-quantum="review" data-search="SHA-256 typescript&#x2f;app.ts hashing createHash(&#x27;sha256&#x27;); SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: node:crypto. API: createHash.">
+      <div class="finding-head">
+        <span class="alg">
+          SHA-256
+        </span>
+        <span class="badge" data-priority="low">low</span>
+        <span class="badge quantum" data-quantum="review">review</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>typescript&#x2f;app.ts:6</code> · hashing · source · javascript</div>
+      <p>SHA-256 remains suitable for many uses. Grover&#x27;s algorithm reduces its generic preimage margin; high-assurance or long-lived applications may prefer SHA-384 or SHA-512. Library: node:crypto. API: createHash.</p>
+      
+      <div class="detail"><code>createHash(&#x27;sha256&#x27;);</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">SHA-384</span><span class="chip">SHA-512</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> generally-suitable</div>
+          <div><span class="muted">Rule:</span> javascript.crypto.create_hash (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node:crypto · createHash</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 180-4</div>
+          <div><span class="muted">Fingerprint:</span> <code>242727e99643328a6d5a</code></div>
+        </div>
+      </details>
+    </article>
+  
+    <article class="finding" data-priority="high" data-quantum="vulnerable" data-search="RSA typescript&#x2f;app.ts key-transport const key2 = await crypto.subtle.generateKey( { name: &#x27;RSA-OAEP&#x27;, modulusLength: 4096 }, true, RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.subtle.generateKey. Web Crypto operation: generatekey.">
+      <div class="finding-head">
+        <span class="alg">
+          RSA-4096
+        </span>
+        <span class="badge" data-priority="high">high</span>
+        <span class="badge quantum" data-quantum="vulnerable">vulnerable</span>
+        <span class="meta">high confidence</span>
+      </div>
+      <div class="meta"><code>typescript&#x2f;app.ts:7</code> · key-transport · source · javascript</div>
+      <p>RSA public-key cryptography is broken by Shor&#x27;s algorithm on a sufficiently large quantum computer. RSA-2048 is not known to be practically breakable today; key size must still meet current classical guidance. Quantum vulnerability is a future-risk assessment, not evidence of a present-day break unless weak parameters are also reported. Library: node:crypto. API: crypto.subtle.generateKey. Web Crypto operation: generatekey.</p>
+      
+      <div class="detail"><code>const key2 = await crypto.subtle.generateKey( { name: &#x27;RSA-OAEP&#x27;, modulusLength: 4096 }, true,</code></div>
+      
+      
+      <div class="chips">
+        <span class="chip">ML-KEM-768</span><span class="chip">X25519MLKEM768</span>
+      </div>
+      
+      <details>
+        <summary>Details</summary>
+        <div class="detail small">
+          <div><span class="muted">Classical assessment:</span> depends-on-key-size</div>
+          <div><span class="muted">Rule:</span> javascript.webcrypto (v1) · <span class="muted">Scanner:</span> javascript 0.1.0</div>
+          <div><span class="muted">Library/API:</span> node:crypto · crypto.subtle.generateKey</div>
+          <div><span class="muted">Standards:</span> NIST FIPS 203, NIST FIPS 204</div>
+          <div><span class="muted">Fingerprint:</span> <code>9657047a67bad02e6bca</code></div>
+        </div>
+      </details>
+    </article>
+  
+  </div>
+  <div class="empty" id="empty" style="display: none">No findings match the current filters.</div>
+
+  <h2>Scan coverage</h2>
+  <div class="two-col">
+    <div class="card">
+      <h3>Files</h3>
+      <div class="small">
+        <div>Discovered: 21</div>
+        <div>Scanned: 21</div>
+        <div>Skipped: 0</div>
+        <div>Bytes scanned: 5804</div>
+        <div>Duration: 5 ms</div>
+        <div>Complete: <strong>False</strong></div>
+      </div>
+      
+    </div>
+    <div class="card warnings">
+      <h3>Warnings</h3>
+      
+      <ul>
+      
+        <li>security&#x2f;malformed.crt: file has a certificate-like extension but no supported key material</li>
+      
+        <li>security&#x2f;private_key.pem: private key material was detected and skipped</li>
+      
+      </ul>
+      
+    </div>
+  </div>
+
+  <h2>Limitations</h2>
+  <div class="card small">
+    <p>QuantumGuard performs syntactic detection and deterministic policy evaluation. It does not execute repository code, perform interprocedural data-flow analysis, prove that a detected API is reachable, or establish complete cryptographic coverage. Dynamic algorithm choices are reported as unknown. Dependency presence is not proof of algorithm use. Certificates and public keys are parsed without private-key access.</p>
+    <p>Post-quantum readiness is a transparent inventory metric, not a probability of surviving an attack and not a compliance certification. A high score does not mean a system is quantum-safe. Review findings and deployment context before making migration decisions.</p>
+  </div>
+
+  <div class="footer">
+    QuantumGuard v0.1.0 · policy 2026.12.1 · generated 2026-12-12T20:27:49Z · scan data remains local. This report contains no private keys and no telemetry is collected.
+  </div>
+</main>
+<script>
+  const search = document.getElementById('search');
+  const priority = document.getElementById('priority');
+  const quantum = document.getElementById('quantum');
+  const findings = Array.from(document.querySelectorAll('.finding'));
+  const empty = document.getElementById('empty');
+  function applyFilters() {
+    const term = search.value.trim().toLowerCase();
+    let shown = 0;
+    for (const finding of findings) {
+      const text = (finding.dataset.search || '').toLowerCase();
+      const matchesText = !term || text.includes(term);
+      const matchesPriority = !priority.value || finding.dataset.priority === priority.value;
+      const matchesQuantum = !quantum.value || finding.dataset.quantum === quantum.value;
+      const visible = matchesText && matchesPriority && matchesQuantum;
+      finding.style.display = visible ? '' : 'none';
+      if (visible) shown++;
+    }
+    empty.style.display = shown === 0 && findings.length > 0 ? '' : 'none';
+  }
+  search.addEventListener('input', applyFilters);
+  priority.addEventListener('change', applyFilters);
+  quantum.addEventListener('change', applyFilters);
+</script>
+</body>
+</html>
