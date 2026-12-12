@@ -25,7 +25,7 @@
 
 - [x] Create the private `yablokolabs/quantumguard` GitHub repository; public visibility still requires an owner decision.
 - [ ] Verify repository, package, PyPI/crates.io/Homebrew/winget/container names and trademark status.
-- [ ] Publish the workspace crates to crates.io with a valid registry token; the first publish attempt was rejected with HTTP 403 authentication failure.
+- [x] Publish the workspace crates to crates.io.
 - [ ] Run clean installation on Linux, macOS and Windows.
 - [ ] Build and test ARM64 Linux and macOS artifacts.
 - [ ] Execute live provider integration tests with owner-approved credentials for each claimed adapter. Do not claim live support until this passes.

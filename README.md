@@ -6,7 +6,7 @@ QuantumGuard is an open-source, local-first, model-agnostic post-quantum cryptog
 
 Scanning is deterministic, read-only, and does not execute repository code. It needs no account, API key, database, hosted backend or network connection. Optional AI advice is Bring Your Own Key, disabled by default, and never replaces scanner findings.
 
-> **Status:** v0.1.0 development snapshot. The Rust workspace, CLI, scanners, policy engine, reports and optional AI provider layer are implemented and tested on Linux. Package registries, signed release artifacts and live AI-provider tests are not yet published or completed. See [known limitations](docs/limitations.md).
+> **Status:** v0.1.0. The Rust workspace, CLI, scanners, policy engine, reports and optional AI provider layer are implemented and tested on Linux. The workspace crates are published on crates.io; signed release artifacts and live AI-provider tests are not yet completed. See [known limitations](docs/limitations.md).
 
 ![QuantumGuard HTML report](docs/report-screenshot.png)
 
@@ -48,11 +48,13 @@ cargo build --release --locked
 ./target/release/quantumguard scan .
 ```
 
-To install the binary into your Cargo bin directory:
+To install the binary from [crates.io](https://crates.io/crates/qg-cli):
 
 ```bash
-cargo install --path crates/qg-cli --locked
+cargo install qg-cli --locked
 ```
+
+The same command works from the checkout as `cargo install --path crates/qg-cli --locked`.
 
 ### First scan
 

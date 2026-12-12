@@ -22,7 +22,7 @@ All notable changes to QuantumGuard are documented here. The format follows Keep
 
 ### Known gaps
 
-- No published package, container image, signed binary or tagged release yet.
+- No container image, signed binary or tagged release yet; the workspace crates are published on crates.io.
 - Java, C, C++, Rust and additional languages are not implemented.
 - AI provider adapters are covered by mocked tests; live vendor calls have not been executed in this environment.
 - Clean-machine installation on macOS and Windows and ARM64 release artifacts have not been verified here.
