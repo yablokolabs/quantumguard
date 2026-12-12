@@ -5,7 +5,12 @@ edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 repository.workspace = true
-description = "Local-first post-quantum cryptography discovery and migration toolkit"
+authors.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+readme = "README.md"
+description = "QuantumGuard command-line scanner for post-quantum cryptography."
 
 [[bin]]
 name = "quantumguard"

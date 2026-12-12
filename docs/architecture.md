@@ -65,7 +65,7 @@ Dynamic or unresolved arguments are reported as `Unknown` with low confidence ra
 
 ## Policy and reporting
 
-The policy DB is compiled into the binary from `rules/policies/algorithms.toml`. It is a declarative, versioned database; changing classification requires changing rules and tests. Migration candidates are keyed by cryptographic purpose so that ML-KEM is not offered as a signature replacement.
+The policy DB is compiled into the binary from `crates/qg-policy/policy/algorithms.toml`. It is a declarative, versioned database; changing classification requires changing rules and tests. Migration candidates are keyed by cryptographic purpose so that ML-KEM is not offered as a signature replacement.
 
 SARIF results map migration priority to SARIF levels and use deterministic `partialFingerprints`. CBOM components use CycloneDX cryptographic-asset types and `cryptoProperties`. Both are validated against downloaded official schemas in `schemas/external/`. HTML rendering uses MiniJinja autoescaping, inline CSS/JS, and no remote assets.
 

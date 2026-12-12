@@ -21,6 +21,20 @@ Most migration programs start with an inventory problem: where is public-key cry
 - **Composable:** native CLI, machine-readable formats and a GitHub Action.
 - **Optional AI:** no provider is hardcoded; no source tree is sent; provider failure cannot invalidate the scan.
 
+## Architecture
+
+The scan path is local and deterministic. Optional AI advice is a separate, opt-in boundary that cannot modify scan findings.
+
+![QuantumGuard scan pipeline](docs/architecture-scan.png)
+
+*Read-only discovery and analysis feed a versioned policy engine; every report format is derived from the same findings.*
+
+![QuantumGuard AI advice trust boundary](docs/architecture-ai.png)
+
+*Advice sends normalized findings to one explicitly selected provider and writes a separate artifact. Provider failure does not alter the scan.*
+
+The pipeline is implemented as a Rust workspace. `qg-cli` owns orchestration and exit codes; `qg-core` provides shared models, configuration and redaction. See [docs/architecture.md](docs/architecture.md) for crate responsibilities and the data flow.
+
 ## Quickstart
 
 ### Build from a checkout
@@ -37,8 +51,10 @@ cargo build --release --locked
 To install the binary into your Cargo bin directory:
 
 ```bash
-cargo install --path crates/qg-cli --locked
+cargo install qg-cli --locked
 ```
+
+The same command works from the checkout as `cargo install --path crates/qg-cli --locked`.
 
 ### First scan
 
@@ -134,7 +150,7 @@ Additional assets:
 
 Private-key files and private-key material are never reported. The scanner does not read them into findings, logs or reports.
 
-The policy database is embedded from [`rules/policies/algorithms.toml`](rules/policies/algorithms.toml) and includes RSA, DSA, ECDSA, ECDH, Ed25519, X25519, finite-field DH, AES, SHA-1/SHA-2/SHA-3, MD5, HMAC, PBKDF2, HKDF, TLS, ML-KEM, ML-DSA, SLH-DSA and hybrid X25519+ML-KEM identifiers. The policy version is stored in every report.
+The policy database is embedded from [`crates/qg-policy/policy/algorithms.toml`](crates/qg-policy/policy/algorithms.toml) and includes RSA, DSA, ECDSA, ECDH, Ed25519, X25519, finite-field DH, AES, SHA-1/SHA-2/SHA-3, MD5, HMAC, PBKDF2, HKDF, TLS, ML-KEM, ML-DSA, SLH-DSA and hybrid X25519+ML-KEM identifiers. The policy version is stored in every report.
 
 ## Risk model
 

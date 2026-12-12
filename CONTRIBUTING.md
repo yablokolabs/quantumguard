@@ -36,7 +36,7 @@ python3 scripts/validate_reports.py
 5. Update `crates/qg-scanner/tests/labels.json` for the labeled corpus. Labels must be based on the fixture's intended behavior, not on whatever the implementation happened to output.
 6. Run the accuracy test and report actual precision/recall changes.
 
-Policy rules live in `rules/policies/algorithms.toml`. Every rule needs an algorithm, family, quantum assessment, classical explanation, summary and standards references where applicable. Migration candidates must preserve the cryptographic purpose.
+Policy rules live in `crates/qg-policy/policy/algorithms.toml`. Every rule needs an algorithm, family, quantum assessment, classical explanation, summary and standards references where applicable. Migration candidates must preserve the cryptographic purpose.
 
 ## AI and provider changes
 

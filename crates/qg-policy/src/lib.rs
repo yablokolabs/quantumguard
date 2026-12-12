@@ -7,7 +7,7 @@ use std::collections::BTreeMap;
 
 use qg_core::util::percentile_label;
 
-const EMBEDDED_POLICY: &str = include_str!("../../../rules/policies/algorithms.toml");
+const EMBEDDED_POLICY: &str = include_str!("../policy/algorithms.toml");
 
 #[derive(Debug, thiserror::Error)]
 pub enum PolicyError {
