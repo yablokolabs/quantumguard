@@ -276,7 +276,7 @@ fn collect_cargo_lock(text: &str, out: &mut BTreeSet<String>) {
         let line = line.trim();
         if let Some(rest) = line.strip_prefix("name = ") {
             let name = rest.trim_matches('"');
-            if RUST_LIBRARIES.iter().any(|library| *library == name) {
+            if RUST_LIBRARIES.contains(&name) {
                 out.insert(name.to_string());
             }
         }
@@ -304,14 +304,12 @@ fn collect_lockfile(text: &str, libraries: &[&str], out: &mut BTreeSet<String>) 
 }
 
 fn normalize_python_name(spec: &str) -> String {
-    let name = spec
-        .split(['[', '=', '<', '>', '!', '~', ' ', ';'])
+    spec.split(['[', '=', '<', '>', '!', '~', ' ', ';'])
         .next()
         .unwrap_or("")
         .trim()
         .to_ascii_lowercase()
-        .replace('_', "-");
-    name
+        .replace('_', "-")
 }
 
 fn line_for(text: &str, needle: &str) -> Option<u32> {

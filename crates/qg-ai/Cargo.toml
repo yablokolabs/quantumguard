@@ -8,7 +8,7 @@ repository.workspace = true
 
 [dependencies]
 async-trait.workspace = true
-qg-core = { path = "../qg-core" }
+qg-core = { version = "0.1.0", path = "../qg-core" }
 reqwest.workspace = true
 serde.workspace = true
 serde_json.workspace = true
@@ -16,4 +16,4 @@ thiserror.workspace = true
 tokio.workspace = true
 
 [dev-dependencies]
-qg-policy = { path = "../qg-policy" }
+qg-policy = { version = "0.1.0", path = "../qg-policy" }

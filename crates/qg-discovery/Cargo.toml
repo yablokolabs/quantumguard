@@ -9,7 +9,7 @@ repository.workspace = true
 [dependencies]
 globset.workspace = true
 ignore.workspace = true
-qg-core = { path = "../qg-core" }
+qg-core = { version = "0.1.0", path = "../qg-core" }
 thiserror.workspace = true
 
 [dev-dependencies]

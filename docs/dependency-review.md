@@ -7,7 +7,7 @@ This is an engineering review of direct dependencies and observed license expres
 | Crate | Use | License observed |
 | --- | --- | --- |
 | `clap` | CLI parsing | MIT OR Apache-2.0 |
-| `ignore` (`=0.4.29`) | gitignore-aware traversal | Unlicense OR MIT |
+| `ignore` (`=0.4.30`) | gitignore-aware traversal | Unlicense OR MIT |
 | `globset` | Include/exclude patterns | Unlicense OR MIT |
 | `rayon` | Bounded parallel file analysis | MIT OR Apache-2.0 |
 | `tree-sitter` + grammars | Syntax parsing for Python, JS, TS, Go | MIT |
@@ -23,7 +23,7 @@ This is an engineering review of direct dependencies and observed license expres
 | `base64` | Certificate/SSH fixture parsing | MIT OR Apache-2.0 |
 | `assert_cmd`, `predicates`, `tempfile` | Development/testing only | MIT OR Apache-2.0 |
 
-`ignore` is pinned to `=0.4.29` because 0.4.30 uses syntax that the pinned Rust 1.85 toolchain cannot compile. This pin should be revisited when the MSRV moves.
+`ignore` is pinned to `=0.4.30` to keep a tested traversal version while the workspace moves to Rust 1.88 MSRV. Revisit the pin together with the `ignore` release notes.
 
 `tokio` is only needed by the optional AI feature. A `--no-default-features` build removes the AI dependency and its networking stack.
 
@@ -44,7 +44,7 @@ The project license is Apache-2.0. Redistribution of dependencies must retain th
 ## Security posture
 
 - The lockfile is committed and release builds use `--locked`.
-- Rust 1.85 is pinned in `rust-toolchain.toml`.
+- Rust 1.88 is pinned in `rust-toolchain.toml`.
 - `deny.toml` defines license, advisory, source, duplicate-version and wildcard policies for `cargo-deny`.
 - CI includes formatting, clippy, tests, no-AI build checks, report-schema validation and dependency audit/deny jobs.
 - No independent audit, SBOM attestation or reproducible-build verification has been produced in this snapshot.

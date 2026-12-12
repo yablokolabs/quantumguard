@@ -8,8 +8,8 @@ repository.workspace = true
 
 [dependencies]
 base64.workspace = true
-qg-core = { path = "../qg-core" }
-qg-parser = { path = "../qg-parser" }
+qg-core = { version = "0.1.0", path = "../qg-core" }
+qg-parser = { version = "0.1.0", path = "../qg-parser" }
 rayon.workspace = true
 regex.workspace = true
 serde_json.workspace = true

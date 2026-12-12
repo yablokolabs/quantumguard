@@ -4,7 +4,7 @@ Thanks for helping improve cryptographic discovery. This project prioritizes cor
 
 ## Development setup
 
-- Rust 1.85.0 or newer. `rust-toolchain.toml` pins the supported toolchain.
+- Rust 1.88.0 or newer. `rust-toolchain.toml` pins the supported toolchain.
 - No database, Python runtime or model SDK is required for development.
 - Optional report validation uses Python 3 and the `jsonschema` package.
 

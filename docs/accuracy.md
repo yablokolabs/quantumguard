@@ -22,7 +22,7 @@ Labels live in [`crates/qg-scanner/tests/labels.json`](../crates/qg-scanner/test
 cargo test -p qg-scanner --test accuracy -- --nocapture
 ```
 
-Measured on 2026-12-12 with Rust 1.85.0:
+Measured on 2026-12-12 with Rust 1.88.0:
 
 ```text
 labeled fixture accuracy: precision=1.000 (55 TP, 0 FP), recall=1.000 (55 TP, 0 FN), files=18

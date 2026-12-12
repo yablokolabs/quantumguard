@@ -452,8 +452,7 @@ fn run_advise(args: AdviseArgs, config_path: Option<&Path>) -> Result<u8, CliErr
         .map_err(|error| CliError::Invalid(format!("invalid scan report: {error}")))?;
 
     eprintln!(
-        "quantumguard: sending normalized findings to provider '{}' model '{}'; no source tree or credentials are transmitted",
-        provider_name, model
+        "quantumguard: sending normalized findings to provider '{provider_name}' model '{model}'; no source tree or credentials are transmitted"
     );
     let runtime = tokio::runtime::Builder::new_current_thread()
         .enable_all()

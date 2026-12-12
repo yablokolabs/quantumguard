@@ -17,12 +17,12 @@ ai = ["dep:qg-ai"]
 
 [dependencies]
 clap.workspace = true
-qg-ai = { path = "../qg-ai", optional = true }
-qg-core = { path = "../qg-core" }
-qg-discovery = { path = "../qg-discovery" }
-qg-policy = { path = "../qg-policy" }
-qg-report = { path = "../qg-report" }
-qg-scanner = { path = "../qg-scanner" }
+qg-ai = { version = "0.1.0", path = "../qg-ai", optional = true }
+qg-core = { version = "0.1.0", path = "../qg-core" }
+qg-discovery = { version = "0.1.0", path = "../qg-discovery" }
+qg-policy = { version = "0.1.0", path = "../qg-policy" }
+qg-report = { version = "0.1.0", path = "../qg-report" }
+qg-scanner = { version = "0.1.0", path = "../qg-scanner" }
 serde.workspace = true
 serde_json.workspace = true
 thiserror.workspace = true

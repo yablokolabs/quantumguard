@@ -5,7 +5,7 @@
     "version": "0.1.0",
     "policy_version": "2026.12.1"
   },
-  "generated_at": "2026-12-12T20:27:49Z",
+  "generated_at": "2026-12-12T20:47:17Z",
   "target": "fixtures",
   "findings": [
     {
@@ -2289,6 +2289,6 @@
       }
     ],
     "complete": false,
-    "duration_ms": 20
+    "duration_ms": 6
   }
 }

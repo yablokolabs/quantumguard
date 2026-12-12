@@ -2,7 +2,7 @@
 
 ## Implemented and verified in this environment
 
-- [x] Rust 2024 workspace builds on Rust 1.85.0.
+- [x] Rust 2024 workspace builds on Rust 1.88.0.
 - [x] Default and `--no-default-features` CLI builds.
 - [x] Full workspace tests with all features.
 - [x] No-AI CLI tests.

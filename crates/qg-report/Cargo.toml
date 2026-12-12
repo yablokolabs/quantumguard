@@ -8,7 +8,7 @@ repository.workspace = true
 
 [dependencies]
 minijinja.workspace = true
-qg-core = { path = "../qg-core" }
+qg-core = { version = "0.1.0", path = "../qg-core" }
 serde_json.workspace = true
 thiserror.workspace = true
 

@@ -25,7 +25,7 @@ Most migration programs start with an inventory problem: where is public-key cry
 
 ### Build from a checkout
 
-Rust 1.85.0 or newer is required. The workspace is pinned by `rust-toolchain.toml`.
+Rust 1.88.0 or newer is required. The workspace is pinned by `rust-toolchain.toml`.
 
 ```bash
 git clone https://github.com/yablokolabs/quantumguard.git
@@ -225,8 +225,8 @@ The published fixture corpus is deliberately small and curated. Current measurem
 | Labeled corpus | 18 files, 55 expected algorithm labels |
 | Precision on labeled corpus | 1.000 (55 true positives, 0 false positives) |
 | Recall on labeled corpus | 1.000 (55 true positives, 0 false negatives) |
-| Fixture release scan | 21 files, 5.8 KB, 6 ms internal, 0.01 s wall, ~12 MB peak RSS |
-| Synthetic 2,000-file scan | 2,000 files, 1.35 MB, 18,000 findings, 0.40–0.44 s wall, ~100 MB peak RSS |
+| Fixture release scan | 21 files, 5.8 KB, 7 ms internal, 0.01 s wall, ~12 MB peak RSS |
+| Synthetic 2,000-file scan | 2,000 files, 1.35 MB, 18,000 findings, 0.39–0.52 s wall, ~100 MB peak RSS |
 | Release binary | 13 MB, stripped, x86-64 Linux |
 
 These numbers measure this fixture set and one container; they do **not** establish accuracy or performance on arbitrary repositories. The synthetic corpus repeats one source file and is a scaling check, not a representative benchmark. Details, methodology and caveats: [accuracy](docs/accuracy.md) and [benchmark](docs/benchmark.md).
