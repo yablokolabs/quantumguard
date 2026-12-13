@@ -115,6 +115,38 @@ Exit codes:
 
 A partial scan is explicitly marked in every report. Findings are still produced, but the report's `stats.complete` is `false` and skipped-file/warning details are included.
 
+## GitHub Action
+
+The repository root is a composite Action. It builds the CLI from the pinned action version, scans the repository, optionally fails the job on a migration threshold, and exposes the report path as an output.
+
+```yaml
+name: QuantumGuard
+on: [push, pull_request]
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: quantumguard
+        uses: yablokolabs/quantumguard@v0.1.0
+        with:
+          path: .
+          format: sarif
+          output: quantumguard.sarif
+          fail-on: high
+      - uses: github/codeql-action/upload-sarif@v3
+        if: always()
+        with:
+          sarif_file: quantumguard.sarif
+```
+
+The action requires `cargo` on the runner. GitHub-hosted runners include Rust; self-hosted runners need Rust 1.88 or newer. Set `fail-on` to `none` when the scan should report without failing the job.
+
 ## Commands
 
 ```text

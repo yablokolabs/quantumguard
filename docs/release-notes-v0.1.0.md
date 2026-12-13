@@ -1,4 +1,4 @@
-# QuantumGuard v0.1.0 — draft release notes
+# QuantumGuard v0.1.0
 
 **Discover cryptographic assets. Understand quantum risk. Plan your migration.**
 
@@ -13,6 +13,7 @@ QuantumGuard v0.1.0 is the first engineering snapshot of a local-first, determin
 - JSON, SARIF 2.1.0, CycloneDX CBOM 1.6 and offline HTML reports.
 - Optional BYOK AI advice through native OpenAI-compatible, Anthropic and Gemini adapters; disabled by default.
 - Privacy-minimal build with no AI networking code.
+- Composite GitHub Action for SARIF scanning in CI.
 
 ## Verification
 
@@ -33,4 +34,4 @@ This is the initial snapshot; there are no migrations from earlier releases.
 
 Apache-2.0.
 
-_This draft is not an announcement or a claim that release artifacts have been published. Owner approval is required before tagging or distributing._
+_Release artifacts and checksums are attached to the GitHub release._

@@ -45,6 +45,23 @@ jobs:
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
 
+  action:
+    name: GitHub Action
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run local action
+        id: quantumguard
+        uses: ./
+        with:
+          path: fixtures
+          format: sarif
+          output: ${{ runner.temp }}/quantumguard-action.sarif
+          fail-on: none
+      - name: Verify action output
+        shell: bash
+        run: test -s "${{ steps.quantumguard.outputs.report }}"
+
   reports:
     name: report schemas and examples
     runs-on: ubuntu-latest

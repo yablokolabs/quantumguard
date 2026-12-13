@@ -32,7 +32,7 @@ runs:
       shell: bash
       run: |
         set -euo pipefail
-        cargo install --locked \
+        cargo install --locked --no-default-features \
           --path "$GITHUB_ACTION_PATH/crates/qg-cli" \
           --bin quantumguard \
           --root "$RUNNER_TEMP/quantumguard-cli"

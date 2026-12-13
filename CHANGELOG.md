@@ -16,7 +16,7 @@ All notable changes to QuantumGuard are documented here. The format follows Keep
 - CLI contract for scan, advise, providers list, rules list, config init and doctor; deterministic exit codes.
 - Security regression tests for private-key handling, malformed certificates, HTML injection, symlink escapes, config precedence and secret redaction.
 - Labeled fixture corpus and measured accuracy test; release benchmark and threat-model documentation.
-- CI, dependency policy, Dockerfile, composite GitHub Action and release workflow scaffolding.
+- CI, dependency policy, Dockerfile, composite GitHub Action for SARIF scanning and release workflow scaffolding.
 - README architecture diagrams with editable HTML sources, plus SVG and PNG exports.
 - Crates.io package metadata and per-crate READMEs for the workspace.
 

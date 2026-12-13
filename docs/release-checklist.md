@@ -26,6 +26,7 @@
 - [x] Create the public `yablokolabs/quantumguard` GitHub repository.
 - [ ] Verify remaining distribution names (PyPI, Homebrew, winget, container) and trademark status; the crates.io names are secured.
 - [x] Publish the workspace crates to crates.io.
+- [ ] Publish the v0.1.0 GitHub Action to Marketplace (UI-only checkbox, owner two-factor confirmation).
 - [ ] Run clean installation on Linux, macOS and Windows.
 - [ ] Build and test ARM64 Linux and macOS artifacts.
 - [ ] Execute live provider integration tests with owner-approved credentials for each claimed adapter. Do not claim live support until this passes.
