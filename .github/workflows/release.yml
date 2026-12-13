@@ -61,7 +61,7 @@ jobs:
           if-no-files-found: error
 
   publish:
-    name: draft GitHub release
+    name: release assets
     needs: build
     if: startsWith(github.ref, 'refs/tags/')
     runs-on: ubuntu-latest
@@ -73,14 +73,20 @@ jobs:
       - name: Generate checksums
         run: |
           set -euo pipefail
-          sha256sum artifacts/*.tar.gz > SHA256SUMS
-      - name: Create release
+          cd artifacts
+          sha256sum *.tar.gz > ../SHA256SUMS
+      - name: Create or refresh release
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
-          gh release create "$GITHUB_REF_NAME" artifacts/*.tar.gz SHA256SUMS \
-            --repo "$GITHUB_REPOSITORY" \
-            --title "QuantumGuard $GITHUB_REF_NAME" \
-            --generate-notes \
-            --draft
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" artifacts/*.tar.gz SHA256SUMS \
+              --repo "$GITHUB_REPOSITORY" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" artifacts/*.tar.gz SHA256SUMS \
+              --repo "$GITHUB_REPOSITORY" \
+              --title "QuantumGuard $GITHUB_REF_NAME" \
+              --generate-notes \
+              --draft
+          fi

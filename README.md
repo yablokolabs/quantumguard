@@ -6,7 +6,7 @@ QuantumGuard is an open-source, local-first, model-agnostic post-quantum cryptog
 
 Scanning is deterministic, read-only, and does not execute repository code. It needs no account, API key, database, hosted backend or network connection. Optional AI advice is Bring Your Own Key, disabled by default, and never replaces scanner findings.
 
-> **Status:** v0.1.0. The Rust workspace, CLI, scanners, policy engine, reports and optional AI provider layer are implemented and tested on Linux. The workspace crates are published on crates.io; signed release artifacts and live AI-provider tests are not yet completed. See [known limitations](docs/limitations.md).
+> **Status:** v0.1.0. The Rust workspace, CLI, scanners, policy engine, reports and optional AI provider layer are implemented and tested on Linux. The workspace crates are published on crates.io and the v0.1.0 GitHub release includes unsigned platform archives; signed artifacts and live AI-provider tests are not yet completed. See [known limitations](docs/limitations.md).
 
 ![QuantumGuard HTML report](docs/report-screenshot.png)
 
@@ -117,7 +117,7 @@ A partial scan is explicitly marked in every report. Findings are still produced
 
 ## GitHub Action
 
-The repository root is a composite Action. It builds the CLI from the pinned action version, scans the repository, optionally fails the job on a migration threshold, and exposes the report path as an output.
+The repository root is a composite Action, **QuantumGuard PQC Inventory**. It builds the CLI from the pinned action version, scans the repository, optionally fails the job on a migration threshold, and exposes the report path as an output.
 
 ```yaml
 name: QuantumGuard
