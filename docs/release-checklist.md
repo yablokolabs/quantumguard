@@ -21,10 +21,10 @@
 - [x] README, architecture, ADRs, threat model, provider documentation, limitations, dependency review and draft notes added.
 - [x] GitHub Actions CI and Security workflows pass on Linux, macOS and Windows with Rust 1.88.0.
 
-## Pending before publication
+## Release gates
 
-- [x] Create the private `yablokolabs/quantumguard` GitHub repository; public visibility still requires an owner decision.
-- [ ] Verify repository, package, PyPI/crates.io/Homebrew/winget/container names and trademark status.
+- [x] Create the public `yablokolabs/quantumguard` GitHub repository.
+- [ ] Verify remaining distribution names (PyPI, Homebrew, winget, container) and trademark status; the crates.io names are secured.
 - [x] Publish the workspace crates to crates.io.
 - [ ] Run clean installation on Linux, macOS and Windows.
 - [ ] Build and test ARM64 Linux and macOS artifacts.
